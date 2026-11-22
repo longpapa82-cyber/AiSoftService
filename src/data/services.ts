@@ -1316,13 +1316,15 @@ export const SERVICES: AppService[] = [
     tagline: '사진 한 장으로, 미리 만나는 변화',
     description:
       '사진 한 장으로 달라진 모습을 재미있게 미리 보는 AI 뷰티 미리보기 앱. 눈·코·입·턱 등 원하는 부위를 골라 조절하면, 피부결과 분위기는 그대로 둔 채 달라진 모습을 사실적으로 보여줘요. 가볍게 즐기는 엔터테인먼트 미리보기입니다.',
-    status: 'coming_soon',
+    status: 'live',
     moodLabel: 'Clinical Luxe',
     emoji: '🪞',
     iconUrl: facepreviewIcon,
     links: {
-      // 앱은 출시 전(iOS 심사 준비 중)이라 coming_soon — 스토어 배지는 "준비 중"으로 표기.
-      // 홍보 웹(Astro, Vercel)은 라이브이므로 유일한 활성 CTA로 연결한다.
+      // iOS 출시 완료(App Store id6824488180, 번들 com.longpapa82.facepreview — iTunes lookup 실측 검증) → live.
+      // 주 CTA=웹사이트로 전 서비스 통일(#85) 유지 — web이 primary, ios는 보조 CTA로 자동 렌더.
+      // Android는 출시 준비 중 → Google Play "준비 중" 배지(androidPending).
+      ios: 'https://apps.apple.com/kr/app/id6824488180',
       web: 'https://facepreview.vercel.app',
       androidPending: true,
     },
