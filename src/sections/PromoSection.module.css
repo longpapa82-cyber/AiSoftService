@@ -4656,11 +4656,13 @@
   aspect-ratio: 600 / 1251;
   padding: 7px;
   border-radius: 42px;
+  /* 넘치는 shot을 폰 프레임이 잘라 베젤 밖 삐져나옴 방지(상단 모서리 튀어나옴 해결). */
+  overflow: hidden;
 }
 .petStage .phoneShot {
   object-fit: contain;
-  /* shot 라운딩을 작게 — 크게 깎으면 shot 모서리 콘텐츠(상단 로고·텍스트)가 잘린다. */
-  border-radius: 18px;
+  /* shot 모서리를 베젤 안쪽 곡률(42-7≈35px)에 맞춰 베젤에 딱 들어맞게 — 삐져나옴·과잉잘림 균형. */
+  border-radius: 35px;
 }
 .petStage .phoneNotch {
   top: 10px;
