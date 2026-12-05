@@ -4643,7 +4643,9 @@
 /* PetStage 내 폰은 약간 축소 — 주변 핀/말풍선 공간 확보(공용 .phone은 불변). */
 /* 폰은 원래 크기에 가깝게(너무 작으면 허전) — 공용 .phone(88%/400px)보다 약간만 축소. */
 .petStage .phone {
-  width: min(100%, 560px);
+  /* box-border로 패딩 포함 폭 고정(content-box면 padding이 밖으로 더해져 실측이 커짐). */
+  box-sizing: border-box;
+  width: min(92%, 440px);
 }
 .petStage .petPlatform { width: 62%; }
 @media (max-width: 860px) {
