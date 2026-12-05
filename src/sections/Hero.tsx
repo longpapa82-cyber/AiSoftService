@@ -234,8 +234,14 @@ export function Hero() {
               </div>
               <ul className={styles.previewGrid}>
                 {SERVICES_SORTED.map((service, i) => {
-                  // 벤토 리듬: 대표(첫)·최신(막) 서비스는 2열 와이드 셀 + 태그라인 노출.
-                  const isWide = i === 0 || i === SERVICES_SORTED.length - 1;
+                  // 벤토 리듬: 대표(첫) 서비스는 항상 2열 와이드 셀 + 태그라인 노출.
+                  // 2열 그리드가 빈칸 없이 채워지도록, 첫 와이드를 뺀 나머지(N-1)가 홀수일 때만
+                  // 마지막도 와이드로 보강한다(짝수면 보강 불필요 — 마지막이 일반 카드로 좌/우에 붙음).
+                  // 와이드=2칸·일반=1칸이므로 (1개 와이드 + 홀수 일반)은 총칸 홀수 → 마지막 와이드로 짝수 복원.
+                  // 예) 13개: N-1=12(짝수) → 마지막 일반(숨통 옆에 붙음). 12개: N-1=11(홀수) → 마지막 와이드.
+                  const needsTailWide = (SERVICES_SORTED.length - 1) % 2 === 1;
+                  const isWide =
+                    i === 0 || (needsTailWide && i === SERVICES_SORTED.length - 1);
                   return (
                     <li
                       key={service.id}

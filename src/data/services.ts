@@ -15,6 +15,7 @@ import doranIcon from '../assets/services/doran-icon.png';
 import shortkitIcon from '../assets/services/shortkit-icon.png';
 import facepreviewIcon from '../assets/services/facepreview-icon.png';
 import soomtongIcon from '../assets/services/soomtong-icon.png';
+import vibelabIcon from '../assets/services/vibelab-icon.png';
 // 숏킷: 홍보웹 Hero의 실제 앱 "유튜브 URL 입력 홈 화면" — 폰 목업(shot)으로 우측 비주얼 재현.
 // (홍보웹 longpapa82-cyber.github.io/shortkit-web/shots/home.webp와 SHA 동일, 720×1498)
 // "링크만 붙여넣으면"이라는 핵심 카피와 정합 — 서비스 진입점(URL 입력)을 보여준다.
@@ -143,6 +144,7 @@ export interface ServicePromo {
     | 'wave' // AI Music: 이퀄라이저 바 + 떠다니는 음표(v9)
     | 'sparkle' // 내새끼: 파스텔 트윙클 반짝임(v9)
     | 'scanline' // facePreview: after 이미지 위 골드 AI 스캔 스윕(v9, CSS 온리)
+    | 'ranking' // 바이브랩: 업보트 상승 화살표 파티클 + 인디고 광원(Product Hunt형 랭킹 도파민)
     | 'none';
   /** 미니 홍보용 통계 칩 (실제 수치). icon(Material Symbols 이름)이 있으면 값 위에 아이콘 표시. */
   highlights: { value: string; label: string; icon?: string }[];
@@ -318,6 +320,42 @@ export interface ServicePromo {
     breathLabel?: string;
     /** 회복 미니 타임라인 — tone(0~1)이 진행 바 채움 비율. 마지막 단계에 숨숨이 응원. */
     recovery: { when: string; label: string; tone: number }[];
+  };
+  /**
+   * 바이브랩 전용 "랭킹 피드" 비주얼 — Product Hunt형 작품 공유 플랫폼의 핵심 루프
+   * (등록 → 업보트 → 랭킹)를 우측 비주얼로 재현한다.
+   * (숨통 breathCard·로픽 analysisCard·FitSnap beforeAfter와 동급의 서비스 시그니처.
+   *  있으면 beforeAfter/analysisCard/shot/mascot 분기보다 우선해 렌더된다.)
+   * ① 랭킹 도파민: #1~#3 작품 카드를 금/은/동 위계색(rankColors) + 업보트 수로 쌓아 보여준다.
+   * ② 업보트 수치는 JetBrains Mono로 — 앱·홍보웹의 "메타데이터=모노" 규칙 미러.
+   * ③ web/app 글리프 칩으로 앱의 All/Web/App 필터를 암시한다.
+   * 작품·메이커·수치는 홍보웹 Showcase.tsx(= 앱 data.ts POSTS 미러)의 예시 데이터이며
+   * 실제 이용자·실적이 아니다 — disclaimer에 명시(표시광고법).
+   */
+  rankingFeed?: {
+    /** 피드 상단 라벨(기본 "This Week's Vibes") */
+    title?: string;
+    /** 랭킹 작품 목록(상위 3개 권장) — 투표수 내림차순. */
+    works: {
+      /** 순위(1·2·3) — 금/은/동 위계색 배지. */
+      rank: 1 | 2 | 3;
+      /** 작품명 */
+      name: string;
+      /** 한 줄 태그라인 */
+      tagline: string;
+      /** 메이커 핸들(@ 제외) */
+      maker: string;
+      /** 업보트 수(카운트업 대상) */
+      votes: number;
+      /** 플랫폼 글리프 — web/app 필터 칩. */
+      type: 'web' | 'app';
+      /** 대표 태그(1~2개) */
+      tags: string[];
+      /** 작품 커버 썸네일 URL(홍보웹 Showcase = 앱 data.ts와 동일 Unsplash). 앱 FeaturedCard/PostCard 재현. */
+      cover: string;
+    }[];
+    /** 순위 위계색(기본 금 #C8921C / 은 #8A93A3 / 동 #A66A3A — 홍보웹 --color-rank-* 미러). */
+    rankColors?: { gold: string; silver: string; bronze: string };
   };
 }
 
@@ -1498,6 +1536,126 @@ export const SERVICES: AppService[] = [
         '비주얼의 절약 금액·참은 개비·되찾은 시간은 이해를 돕기 위한 예시 수치이며 실제 통계가 아닙니다. 신체 회복 타임라인은 일반적 기준에 따른 추정으로 개인차가 있고 의학적 효과를 보장하지 않으며, 금연 치료가 필요한 경우 전문가와 상담하세요.',
     },
     order: 12,
+  },
+  {
+    id: 'vibelab',
+    name: '바이브랩',
+    tagline: '바이브코딩 작품을 공유하고 발견하다',
+    description:
+      'AI와 함께 밤새 만든 바이브코딩 작품, 서랍에 넣어두지 마세요. 바이브랩에 올리면 메이커들이 발견하고, 업보트하고, 오늘의 랭킹에 올려줍니다. 웹·앱 작품을 썸네일 피드로 둘러보고 제작자와 소통하는 커뮤니티입니다.',
+    // 앱은 출시 전(v0.1.0, 스토어 미제출)이라 coming_soon — 스토어 배지는 "준비 중".
+    // 홍보 웹(Vite, GitHub Pages)은 라이브이므로 유일한 활성 CTA로 연결한다(숨통 패턴).
+    // ⚠️ 번들ID는 소스마다 불일치(app.json=ai.vibelab.app / 출시플랜=com.hoonjaepark.vibelab) →
+    //    coming_soon이라 스토어 링크 자체가 불필요. 실제 출시 시 iTunes lookup으로 실측 후 주입.
+    status: 'coming_soon',
+    moodLabel: 'Indigo Product Hunt',
+    emoji: '⚡',
+    iconUrl: vibelabIcon,
+    links: {
+      // 홍보웹 canonical(curl 200 + <title>바이브랩… 실측 검증). vibelab.app 후보는 콘텐츠 미노출로 제외.
+      web: 'https://longpapa82-cyber.github.io/vibelab-web/',
+      androidPending: true,
+    },
+    theme: {
+      surface: '#ffffff',
+      ink: '#121419',
+      inkSoft: '#4f5765',
+      primary: '#6366f1', // 앱·홍보웹 시그니처 인디고
+      accent: '#34d399', // 민트(spark/하이라이트)
+      gradient: 'linear-gradient(135deg, #eef0fe 0%, #f6f7fb 55%, #eafaf3 100%)',
+      font: "'Space Grotesk', 'Inter', 'Noto Sans KR', system-ui, sans-serif",
+      onPrimary: '#ffffff',
+    },
+    features: [
+      {
+        icon: 'rocket_launch',
+        title: '작품 등록',
+        desc: '링크 하나로 바이브코딩 작품을 올리고 메이커 정체성을 보여주세요.',
+      },
+      {
+        icon: 'trending_up',
+        title: '업보트 · 랭킹',
+        desc: '메이커들의 투표로 오늘·이번 주의 작품 랭킹이 실시간으로 채워져요.',
+      },
+      {
+        icon: 'forum',
+        title: '메이커 커뮤니티',
+        desc: '댓글로 스택·레퍼런스를 나누며 함께 커뮤니티를 키워가요.',
+      },
+    ],
+    promo: {
+      kicker: 'Vibe Coding Community',
+      headline: '밤새 만든 그 작품,\n오늘의 ',
+      headlineAccent: '랭킹에',
+      subcopy:
+        '바이브코딩으로 만든 작품을 올리면 메이커들이 발견하고, 업보트하고, 랭킹에 올려줍니다. 웹·앱 작품을 썸네일 피드로 둘러보고 제작자와 소통하세요.',
+      // 홍보웹 tokens.css(= 앱 theme.tsx light 이식): 화이트 베이스 라이트 에디토리얼 × 글래스.
+      // dark 미설정 — 홍보웹이 라이트 고정(OS 다크여도 화이트 유지).
+      palette: {
+        bg: '#f6f7fb',
+        heroGradient:
+          'linear-gradient(135deg, #6366f1 0%, #8b5cf6 55%, #34d399 100%)',
+        surface: '#ffffff',
+        primary: '#6366f1',
+        accent: '#8b5cf6',
+        ink: '#121419',
+        inkSoft: '#4f5765',
+        onPrimary: '#ffffff',
+      },
+      fontDisplay: "'Space Grotesk', 'Inter', 'Noto Sans KR', system-ui, sans-serif",
+      fontBody: "'Inter', 'Noto Sans KR', system-ui, sans-serif",
+      radius: 18,
+      motif: 'ranking',
+      highlights: [
+        { value: '등록·투표·댓글', label: '핵심 기능 무료', icon: 'rocket_launch' },
+        { value: '웹 · 앱', label: '작품 피드', icon: 'devices' },
+        { value: '실시간', label: '작품 랭킹', icon: 'trending_up' },
+      ],
+      // 홍보웹 Showcase.tsx(= 앱 data.ts POSTS 미러)의 상위 3개 작품 — 투표수 내림차순.
+      // 작품·메이커·수치는 예시이며 실제 이용자·실적이 아니다(disclaimer).
+      rankingFeed: {
+        title: "This Week's Vibes",
+        rankColors: { gold: '#c8921c', silver: '#8a93a3', bronze: '#a66a3a' },
+        works: [
+          {
+            rank: 1,
+            name: 'PixelForge',
+            tagline: '텍스트로 픽셀 아트를 생성하는 캔버스',
+            maker: 'dev_bear',
+            votes: 412,
+            type: 'web',
+            tags: ['게임', 'Canvas'],
+            cover:
+              'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&q=80&auto=format&fit=crop',
+          },
+          {
+            rank: 2,
+            name: 'Flowboard',
+            tagline: '칸반 + AI 자동 분류 태스크 보드',
+            maker: 'yuna.codes',
+            votes: 341,
+            type: 'web',
+            tags: ['AI', 'Next'],
+            cover:
+              'https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=400&q=80&auto=format&fit=crop',
+          },
+          {
+            rank: 3,
+            name: 'Prism UI',
+            tagline: '복붙하는 그라데이션 컴포넌트 킷',
+            maker: 'leo.design',
+            votes: 298,
+            type: 'web',
+            tags: ['디자인', 'CSS'],
+            cover:
+              'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&q=80&auto=format&fit=crop',
+          },
+        ],
+      },
+      disclaimer:
+        '미리 보는 피드입니다 — 표시된 작품·메이커·수치는 서비스 소개를 위한 예시이며 실제 이용자·실적이 아닙니다. 출시 후 이 자리는 실제 메이커의 작품으로 채워집니다.',
+    },
+    order: 13,
   },
 ];
 

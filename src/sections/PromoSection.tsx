@@ -57,6 +57,9 @@ const SPARKLE_TWINKLES = ['#ffd1e8', '#c9b8ff', '#ffe08a', '#a9f0e1', '#ffffff']
 // AI Music wave 이퀄라이저 바 개수 — 섹션 하단에 깔리는 사운드 스펙트럼.
 const WAVE_BAR_COUNT = 16;
 
+// 바이브랩 ranking 모티프: 배경에 떠오르는 업보트 상승 화살표 개수(위치 프리셋 rankArrow0~5).
+const RANK_ARROWS = [0, 1, 2, 3, 4, 5];
+
 // AI Music 떠다니는 음표 글리프(이모지 아닌 유니코드 음표 — 폰트 렌더 안정).
 const WAVE_NOTES = ['♪', '♫', '♩'];
 
@@ -329,6 +332,21 @@ export function PromoSection({ service, flip = false }: PromoSectionProps) {
             ))}
           </>
         )}
+        {/* 바이브랩(ranking): 업보트 상승 화살표 파티클 + 인디고/바이올렛 광원 2점.
+            "작품이 랭킹을 타고 오른다"는 도파민을 배경으로 암시(전부 .decor 스코프, 다른 서비스 불변). */}
+        {promo.motif === 'ranking' && (
+          <>
+            <span className={styles.rankGlowA} />
+            <span className={styles.rankGlowB} />
+            {RANK_ARROWS.map((_, i) => (
+              <span
+                key={`ra-${i}`}
+                className={`${styles.rankArrow} ${styles[`rankArrow${i}`]}`}
+                aria-hidden="true"
+              />
+            ))}
+          </>
+        )}
         {/* (v11 다크 룸 필름 그레인은 제거 — 2026-11-07 사용자 "서비스 배경 뿌연 느낌 제거".
             브랜드 룸 배경은 각 앱 고유 질감만 유지. 그레인은 셸(히어로/Tech/Footer) 전용.) */}
       </div>
@@ -460,7 +478,10 @@ export function PromoSection({ service, flip = false }: PromoSectionProps) {
 
           {/* ── 우: 비주얼 — 실제 앱 화면/여행지 실사/아이콘 카드 (서비스별 분기) ── */}
           <div className={styles.visual}>
-            {promo.breathCard ? (
+            {promo.rankingFeed ? (
+              /* 바이브랩: Product Hunt형 랭킹 피드(등록→업보트→랭킹 도파민)를 한 비주얼로 */
+              <RankingFeedVisual data={promo.rankingFeed} />
+            ) : promo.breathCard ? (
               /* 숨통: 금연 3가치(보상 카운트업·4-7-8 호흡 링·회복 타임라인)를 한 비주얼로 */
               <BreathDashboardVisual data={promo.breathCard} mascot={promo.mascot} />
             ) : promo.beforeAfter ? (
@@ -1157,6 +1178,140 @@ function BreathDashboardVisual({
             </span>
             <span className={styles.recoveryLabel}>{r.label}</span>
           </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+// 랭킹 피드 작품 타입 — services.ts rankingFeed.works[number] 미러.
+type RankWork = NonNullable<
+  NonNullable<AppService['promo']>['rankingFeed']
+>['works'][number];
+
+/**
+ * #1 작품 = 앱 FeaturedCard 재현 — 큰 커버 이미지 + 하단 스크림 그라데이션 위 제목/태그라인,
+ * 좌상단 🏆 #1 TODAY 배지 + 우상단 타입 kick. body엔 메이커·태그·대형 업보트.
+ * 업보트는 뷰포트 진입 시 0→N 카운트업(앱 AnimatedCounter·홍보웹 VoteCount 패턴).
+ */
+function FeaturedWork({ work }: { work: RankWork }) {
+  const [voteRef, votes] = useCountUp<HTMLSpanElement>(work.votes, { durationMs: 1500 });
+  return (
+    <article className={styles.rankFeat}>
+      <div className={styles.rankFeatCover}>
+        <img
+          className={styles.rankFeatImg}
+          src={work.cover}
+          alt={`${work.name} 작품 커버`}
+          loading="lazy"
+          decoding="async"
+        />
+        <span className={styles.rankFeatScrim} aria-hidden="true" />
+        <div className={styles.rankFeatTop}>
+          <span className={styles.rankFeatBadge}>🏆 #1 TODAY</span>
+          <span className={styles.rankFeatKick}>{work.type.toUpperCase()}</span>
+        </div>
+        <div className={styles.rankFeatOverlay}>
+          <span className={styles.rankFeatTitle}>{work.name}</span>
+          <span className={styles.rankFeatTagline}>{work.tagline}</span>
+        </div>
+      </div>
+      <div className={styles.rankFeatBody}>
+        <span className={styles.rankMaker}>
+          <span className={styles.rankAvatar} aria-hidden="true" />@{work.maker}
+        </span>
+        <span className={styles.rankTags}>
+          {work.tags.map((t) => (
+            <span key={t} className={styles.rankTag}>
+              {t}
+            </span>
+          ))}
+        </span>
+        <span className={`${styles.rankUpvote} ${styles.rankUpvoteLg}`}>
+          <span className={styles.rankCaret} aria-hidden="true" />
+          <span ref={voteRef} className={styles.rankVoteNum}>
+            {votes.toLocaleString('ko-KR')}
+          </span>
+        </span>
+      </div>
+    </article>
+  );
+}
+
+/**
+ * #2·#3 작품 = 앱 PostCard 재현 — 좌측 순위번호(01·02, rank색) + 썸네일 + 정보 + 우측 업보트(caret).
+ * 업보트 카운트업은 작품마다 훅을 불러야 하므로 행 단위 컴포넌트로 분리(앱/홍보웹 패턴).
+ */
+function PostWork({ work, color }: { work: RankWork; color: string }) {
+  const [voteRef, votes] = useCountUp<HTMLSpanElement>(work.votes, { durationMs: 1400 });
+  return (
+    <li className={styles.rankPost}>
+      <span className={styles.rankPostNum} style={{ '--rank-color': color } as CSSProperties}>
+        {String(work.rank).padStart(2, '0')}
+      </span>
+      <span className={styles.rankPostThumb}>
+        <img
+          src={work.cover}
+          alt={`${work.name} 작품 커버`}
+          loading="lazy"
+          decoding="async"
+        />
+      </span>
+      <span className={styles.rankPostInfo}>
+        <span className={styles.rankPostTitleRow}>
+          <span className={styles.rankPostName}>{work.name}</span>
+          <span className={styles.rankPostType}>{work.type === 'web' ? '◳ web' : '▢ app'}</span>
+        </span>
+        <span className={styles.rankPostTagline}>{work.tagline}</span>
+        <span className={styles.rankMaker}>
+          <span className={styles.rankAvatar} aria-hidden="true" />@{work.maker}
+        </span>
+      </span>
+      <span className={styles.rankUpvote}>
+        <span className={styles.rankCaret} aria-hidden="true" />
+        <span ref={voteRef} className={styles.rankVoteNum}>
+          {votes.toLocaleString('ko-KR')}
+        </span>
+      </span>
+    </li>
+  );
+}
+
+/**
+ * 바이브랩 전용 "랭킹 피드" 비주얼 — Product Hunt형 작품 공유의 핵심 루프(등록→업보트→랭킹)를
+ * 실제 앱 화면처럼 재현(숨통 breathCard·로픽 analysisCard와 동급 시그니처).
+ * 앱 FeedScreen 그대로: #1=FeaturedCard(커버 히어로), #2·#3=PostCard(썸네일 리스트).
+ * 작품·커버·수치는 홍보웹 Showcase(= 앱 data.ts POSTS 미러)의 예시 데이터 — disclaimer에 명시.
+ */
+function RankingFeedVisual({
+  data,
+}: {
+  data: NonNullable<AppService['promo']>['rankingFeed'];
+}) {
+  if (!data) return null;
+  const colors = data.rankColors ?? { gold: '#c8921c', silver: '#8a93a3', bronze: '#a66a3a' };
+  const colorFor = (rank: 1 | 2 | 3) =>
+    rank === 1 ? colors.gold : rank === 2 ? colors.silver : colors.bronze;
+  const featured = data.works.find((w) => w.rank === 1);
+  const rest = data.works.filter((w) => w.rank !== 1);
+  return (
+    <div className={styles.rankFeed}>
+      {/* 앱 상단바 미러: 필터 세그먼트(All · Web · App) */}
+      <div className={styles.rankFeedHead}>
+        <span className={styles.rankFeedFlame} aria-hidden="true">
+          🔥
+        </span>
+        <span className={styles.rankFeedTitle}>{data.title ?? "This Week's Vibes"}</span>
+        <span className={styles.rankFilter} aria-hidden="true">
+          <span className={styles.rankFilterOn}>All</span>
+          <span>Web</span>
+          <span>App</span>
+        </span>
+      </div>
+      {featured && <FeaturedWork work={featured} />}
+      <ul className={styles.rankList}>
+        {rest.map((w) => (
+          <PostWork key={w.name} work={w} color={colorFor(w.rank)} />
         ))}
       </ul>
     </div>

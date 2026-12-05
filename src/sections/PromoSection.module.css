@@ -3506,3 +3506,376 @@
   .inner:global(.is-visible) .clauseItem:nth-child(3) { transition-delay: 330ms; }
   .inner:global(.is-visible) .clauseItem:nth-child(n + 4) { transition-delay: 400ms; }
 }
+
+/* ════════════════════════════════════════════════════════════════
+   바이브랩(vibelab) — "랭킹 피드" 시그니처 비주얼 + ranking 모티프
+   홍보웹 tokens.css(= 앱 theme.tsx light) 이식: 화이트 글래스 에디토리얼.
+   전부 신규 클래스(파일 스코프 CSS Module) + motif 게이트 → 타 서비스 회귀 0.
+   ════════════════════════════════════════════════════════════════ */
+
+/* ── 앱 FeedScreen 재현: 흰 폰 화면 느낌의 피드 카드(라이트 글래스 베젤) ── */
+.rankFeed {
+  width: min(100%, 400px);
+  margin-inline: auto;
+  padding: 0.85rem 0.85rem 1rem;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid rgba(18, 20, 25, 0.06);
+  box-shadow:
+    0 24px 50px rgba(99, 102, 241, 0.18),
+    0 4px 12px rgba(18, 20, 25, 0.08);
+}
+
+/* 상단바: 🔥 타이틀 + 필터 세그먼트(All·Web·App) — 앱 FeedScreen 헤더 미러 */
+.rankFeedHead {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.7rem;
+  padding: 0.15rem 0.3rem 0.65rem;
+  border-bottom: 1px solid rgba(18, 20, 25, 0.07);
+}
+.rankFeedFlame {
+  font-size: 1rem;
+  line-height: 1;
+}
+.rankFeedTitle {
+  font-family: var(--p-font-display, inherit);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  color: var(--p-ink, #121419);
+}
+.rankFilter {
+  display: inline-flex;
+  gap: 0.15rem;
+  margin-left: auto;
+  padding: 0.15rem;
+  border-radius: 999px;
+  background: #eff1f6;
+  font-family: var(--ais-font-mono, ui-monospace, monospace);
+  font-size: 0.58rem;
+}
+.rankFilter > span {
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  color: #8a91a0;
+}
+.rankFilterOn {
+  background: #ffffff;
+  color: #6366f1 !important;
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(18, 20, 25, 0.1);
+}
+
+/* ── #1 Featured 카드 — 앱 FeaturedCard(커버 히어로 + 스크림 오버레이) ── */
+.rankFeat {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(18, 20, 25, 0.06);
+  box-shadow: 0 3px 10px rgba(26, 29, 38, 0.06);
+  margin-bottom: 0.55rem;
+}
+.rankFeatCover {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.rankFeatImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.rankFeatScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(14, 15, 20, 0.15) 45%,
+    rgba(14, 15, 20, 0.88) 100%
+  );
+}
+.rankFeatTop {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.rankFeatBadge {
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #17130a;
+  background: linear-gradient(135deg, #ffd770, #f5a623);
+  box-shadow: 0 2px 8px rgba(245, 166, 35, 0.4);
+}
+.rankFeatKick {
+  padding: 0.15rem 0.4rem;
+  border-radius: 6px;
+  font-family: var(--ais-font-mono, ui-monospace, monospace);
+  font-size: 0.55rem;
+  letter-spacing: 0.06em;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(4px);
+}
+.rankFeatOverlay {
+  position: absolute;
+  left: 0.7rem;
+  right: 0.7rem;
+  bottom: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.rankFeatTitle {
+  font-family: var(--p-font-display, inherit);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+.rankFeatTagline {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.86);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rankFeatBody {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.7rem;
+}
+
+/* ── #2·#3 PostCard — 순위번호 + 썸네일 + 정보 + 업보트 ── */
+.rankList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rankPost {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.55rem;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(18, 20, 25, 0.05);
+  transition:
+    transform var(--duration-fast, 150ms) ease,
+    box-shadow var(--duration-fast, 150ms) ease;
+}
+.rankPost:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(99, 102, 241, 0.12);
+}
+.rankPostNum {
+  font-family: var(--ais-font-mono, ui-monospace, monospace);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--rank-color, #8a93a3);
+  min-width: 1.4rem;
+  text-align: center;
+}
+.rankPostThumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex: none;
+  background: #eef0fe;
+}
+.rankPostThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.rankPostInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+.rankPostTitleRow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+.rankPostName {
+  font-family: var(--p-font-display, inherit);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--p-ink, #121419);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rankPostType {
+  flex: none;
+  font-family: var(--ais-font-mono, ui-monospace, monospace);
+  font-size: 0.58rem;
+  color: #8a91a0;
+}
+.rankPostTagline {
+  font-size: 0.73rem;
+  color: var(--p-ink-soft, #4f5765);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── 공유: 메이커·태그·업보트(앱 caret-up 삼각형) ── */
+.rankMaker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--ais-font-mono, ui-monospace, monospace);
+  font-size: 0.66rem;
+  color: var(--p-ink-soft, #4f5765);
+}
+.rankAvatar {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  flex: none;
+}
+.rankTags {
+  display: inline-flex;
+  gap: 0.25rem;
+  margin-right: auto;
+  overflow: hidden;
+}
+.rankTag {
+  padding: 0.08rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.6rem;
+  white-space: nowrap;
+  color: #6366f1;
+  background: #eef0fe;
+}
+
+/* 업보트 — 앱 Upvote(caret-up 삼각형 + 모노 수치, 알약형) */
+.rankUpvote {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.05rem;
+  padding: 0.28rem 0.5rem;
+  border-radius: 10px;
+  background: #eff1f6;
+  flex: none;
+}
+.rankUpvoteLg {
+  padding: 0.35rem 0.7rem;
+  background: #eef0fe;
+}
+.rankCaret {
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 7px solid #6366f1;
+}
+.rankUpvoteLg .rankCaret {
+  border-left-width: 6px;
+  border-right-width: 6px;
+  border-bottom-width: 8px;
+}
+.rankVoteNum {
+  font-family: var(--ais-font-mono, ui-monospace, monospace);
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--p-ink, #121419);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.rankUpvoteLg .rankVoteNum {
+  font-size: 0.95rem;
+}
+
+/* ── ranking 모티프 배경: 인디고/바이올렛 광원 2점 + 상승 화살표 파티클 ── */
+.rankGlowA,
+.rankGlowB {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(22px);
+  will-change: transform, opacity;
+  animation: promo-rank-glow 18s var(--ais-ease-expo, ease-in-out) infinite alternate;
+}
+.rankGlowA {
+  top: 4%;
+  right: 6%;
+  width: 46%;
+  height: 54%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.26) 0%, transparent 66%);
+}
+.rankGlowB {
+  bottom: 4%;
+  left: 6%;
+  width: 44%;
+  height: 52%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.22) 0%, transparent 64%);
+  animation-direction: alternate-reverse;
+}
+@keyframes promo-rank-glow {
+  0% { transform: translate3d(-2%, 1%, 0) scale(1); opacity: 0.6; }
+  100% { transform: translate3d(2%, -2%, 0) scale(1.08); opacity: 0.85; }
+}
+
+/* 상승 화살표 — 업보트 모티프가 아래→위로 떠오름(랭킹 도파민). */
+.rankArrow {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  clip-path: polygon(50% 0%, 100% 55%, 72% 55%, 72% 100%, 28% 100%, 28% 55%, 0% 55%);
+  animation: promo-rank-rise 6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.rankArrow0 { left: 12%; animation-delay: 0ms; }
+.rankArrow1 { left: 28%; width: 10px; height: 10px; animation-delay: 1400ms; }
+.rankArrow2 { left: 46%; animation-delay: 2600ms; }
+.rankArrow3 { left: 64%; width: 11px; height: 11px; animation-delay: 800ms; }
+.rankArrow4 { left: 80%; animation-delay: 3400ms; }
+.rankArrow5 { left: 90%; width: 9px; height: 9px; animation-delay: 2000ms; }
+@keyframes promo-rank-rise {
+  0% { transform: translateY(100%) scale(0.8); opacity: 0; }
+  20% { opacity: 0.5; }
+  80% { opacity: 0.35; }
+  100% { transform: translateY(-40%) scale(1); opacity: 0; }
+}
+
+/* 접근성: 모션 최소화 시 랭킹 배경·카드 애니 전부 정지(정적 배치 유지) */
+@media (prefers-reduced-motion: reduce) {
+  .rankGlowA,
+  .rankGlowB,
+  .rankArrow {
+    animation: none;
+  }
+  /* 화살표는 정적일 때 보이도록 중간 위치 고정 */
+  .rankArrow {
+    opacity: 0.28;
+    transform: translateY(0) scale(1);
+  }
+  .rankPost {
+    transition: none;
+  }
+}
