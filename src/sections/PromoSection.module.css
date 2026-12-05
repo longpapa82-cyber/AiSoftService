@@ -4654,15 +4654,16 @@
    베젤은 적당히(12px)·모서리 둥글게. ⚠️ 공용 .phone/.phoneShot은 PetStage 스코프로만 덮어씀. */
 .petStage .phone {
   aspect-ratio: 600 / 1251;
-  padding: 12px;
-  border-radius: 50px;
+  padding: 7px;
+  border-radius: 42px;
 }
 .petStage .phoneShot {
   object-fit: contain;
-  border-radius: 38px;
+  /* shot 라운딩을 작게 — 크게 깎으면 shot 모서리 콘텐츠(상단 로고·텍스트)가 잘린다. */
+  border-radius: 18px;
 }
 .petStage .phoneNotch {
-  top: 18px;
+  top: 10px;
 }
 
 /* 핀을 폰 래퍼(petFloat) 기준으로 폰 모서리 바깥에 배치 — 폰과 상대 위치 고정(겹침 해소). */
