@@ -1194,7 +1194,15 @@ type RankWork = NonNullable<
  * 좌상단 🏆 #1 TODAY 배지 + 우상단 타입 kick. body엔 메이커·태그·대형 업보트.
  * 업보트는 뷰포트 진입 시 0→N 카운트업(앱 AnimatedCounter·홍보웹 VoteCount 패턴).
  */
-function FeaturedWork({ work }: { work: RankWork }) {
+function FeaturedWork({
+  work,
+  bonus,
+  popped,
+}: {
+  work: RankWork;
+  bonus: number;
+  popped: boolean;
+}) {
   const [voteRef, votes] = useCountUp<HTMLSpanElement>(work.votes, { durationMs: 1500 });
   return (
     <article className={styles.rankFeat}>
@@ -1229,10 +1237,12 @@ function FeaturedWork({ work }: { work: RankWork }) {
             </span>
           ))}
         </span>
-        <span className={`${styles.rankUpvote} ${styles.rankUpvoteLg}`}>
+        <span
+          className={`${styles.rankUpvote} ${styles.rankUpvoteLg} ${popped ? styles.rankUpvotePop : ''}`}
+        >
           <span className={styles.rankCaret} aria-hidden="true" />
           <span ref={voteRef} className={styles.rankVoteNum}>
-            {votes.toLocaleString('ko-KR')}
+            {(votes + bonus).toLocaleString('ko-KR')}
           </span>
         </span>
       </div>
@@ -1244,7 +1254,17 @@ function FeaturedWork({ work }: { work: RankWork }) {
  * #2·#3 작품 = 앱 PostCard 재현 — 좌측 순위번호(01·02, rank색) + 썸네일 + 정보 + 우측 업보트(caret).
  * 업보트 카운트업은 작품마다 훅을 불러야 하므로 행 단위 컴포넌트로 분리(앱/홍보웹 패턴).
  */
-function PostWork({ work, color }: { work: RankWork; color: string }) {
+function PostWork({
+  work,
+  color,
+  bonus,
+  popped,
+}: {
+  work: RankWork;
+  color: string;
+  bonus: number;
+  popped: boolean;
+}) {
   const [voteRef, votes] = useCountUp<HTMLSpanElement>(work.votes, { durationMs: 1400 });
   // 앱 PostCard: votes>250이면 🔥 트렌딩(활발히 오르는 작품).
   const trending = work.votes > 250;
@@ -1252,6 +1272,8 @@ function PostWork({ work, color }: { work: RankWork; color: string }) {
     <li className={styles.rankPost}>
       <span className={styles.rankPostNum} style={{ '--rank-color': color } as CSSProperties}>
         {String(work.rank).padStart(2, '0')}
+        {/* 순위 변동 지표 — 상시 은은히 깜빡이는 ▲(랭킹이 살아 움직이는 긴장감) */}
+        <span className={styles.rankDelta} aria-hidden="true" />
       </span>
       <span className={styles.rankPostThumb}>
         <img
@@ -1276,10 +1298,10 @@ function PostWork({ work, color }: { work: RankWork; color: string }) {
           <span className={styles.rankAvatar} aria-hidden="true" />@{work.maker}
         </span>
       </span>
-      <span className={styles.rankUpvote}>
+      <span className={`${styles.rankUpvote} ${popped ? styles.rankUpvotePop : ''}`}>
         <span className={styles.rankCaret} aria-hidden="true" />
         <span ref={voteRef} className={styles.rankVoteNum}>
-          {votes.toLocaleString('ko-KR')}
+          {(votes + bonus).toLocaleString('ko-KR')}
         </span>
       </span>
     </li>
@@ -1292,11 +1314,41 @@ function PostWork({ work, color }: { work: RankWork; color: string }) {
  * 앱 FeedScreen 그대로: #1=FeaturedCard(커버 히어로), #2~#5=PostCard(썸네일 리스트, stagger 등장).
  * 작품·커버·수치는 홍보웹 Showcase(= 앱 data.ts POSTS 미러)의 예시 데이터 — disclaimer에 명시.
  */
+/**
+ * 라이브 업보트 틱 — 몇 초마다 랜덤 작품의 업보트가 +1~2 오르며 알약이 번쩍인다.
+ * "지금 투표가 쌓이는 피드"의 상시 생동감(Product Hunt 라이브 느낌). 카운트업 정착 후
+ * 증분으로 더해지며, 틱난 작품 key를 잠깐 반환해 pop 하이라이트를 준다.
+ * reduce-motion이면 작동하지 않는다(정적 수치 유지).
+ */
+function useLiveUpvotes(names: string[]) {
+  const [bonus, setBonus] = useState<Record<string, number>>({});
+  const [poppedKey, setPoppedKey] = useState<string | null>(null);
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mq.matches || names.length === 0) return;
+    let i = 0;
+    const id = window.setInterval(() => {
+      // 결정론적 순회 + 보폭 변주(랜덤 대신 인덱스 기반 — 테스트/재현 안정).
+      const key = names[i % names.length];
+      const inc = (i % 3) + 1; // +1, +2, +3 순환
+      i += 1;
+      setBonus((b) => ({ ...b, [key]: (b[key] ?? 0) + inc }));
+      setPoppedKey(key);
+      window.setTimeout(() => setPoppedKey((k) => (k === key ? null : k)), 650);
+    }, 2600);
+    return () => window.clearInterval(id);
+  }, [names]);
+  return { bonus, poppedKey };
+}
+
 function RankingFeedVisual({
   data,
 }: {
   data: NonNullable<AppService['promo']>['rankingFeed'];
 }) {
+  const names = data ? data.works.map((w) => w.name) : [];
+  const { bonus, poppedKey } = useLiveUpvotes(names);
   if (!data) return null;
   const colors = data.rankColors ?? { gold: '#c8921c', silver: '#8a93a3', bronze: '#a66a3a' };
   // 1~3위는 금/은/동 위계색, 4위 이하는 중립색(은은한 그레이) — 앱 C.rank 미러.
@@ -1306,22 +1358,38 @@ function RankingFeedVisual({
   const rest = data.works.filter((w) => w.rank !== 1);
   return (
     <div className={styles.rankFeed}>
-      {/* 앱 상단바 미러: 필터 세그먼트(All · Web · App) */}
+      {/* 앱 상단바 미러: 🔴 LIVE 지표 + 필터 세그먼트(All · Web · App) */}
       <div className={styles.rankFeedHead}>
         <span className={styles.rankFeedFlame} aria-hidden="true">
           🔥
         </span>
         <span className={styles.rankFeedTitle}>{data.title ?? "This Week's Vibes"}</span>
+        <span className={styles.rankLive} aria-hidden="true">
+          <span className={styles.rankLiveDot} />
+          LIVE
+        </span>
         <span className={styles.rankFilter} aria-hidden="true">
           <span className={styles.rankFilterOn}>All</span>
           <span>Web</span>
           <span>App</span>
         </span>
       </div>
-      {featured && <FeaturedWork work={featured} />}
+      {featured && (
+        <FeaturedWork
+          work={featured}
+          bonus={bonus[featured.name] ?? 0}
+          popped={poppedKey === featured.name}
+        />
+      )}
       <ul className={`${styles.rankList} reveal-stagger`}>
         {rest.map((w) => (
-          <PostWork key={w.name} work={w} color={colorFor(w.rank)} />
+          <PostWork
+            key={w.name}
+            work={w}
+            color={colorFor(w.rank)}
+            bonus={bonus[w.name] ?? 0}
+            popped={poppedKey === w.name}
+          />
         ))}
       </ul>
     </div>

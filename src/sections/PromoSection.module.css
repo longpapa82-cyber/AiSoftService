@@ -3546,10 +3546,35 @@
   letter-spacing: -0.01em;
   color: var(--p-ink, #121419);
 }
+/* 🔴 LIVE 지표 — 점이 맥동하며 "실시간 피드" 신호(상시 자동 모션). */
+.rankLive {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+  font-family: var(--ais-font-mono, ui-monospace, monospace);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #f43f6b;
+}
+.rankLiveDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f43f6b;
+  box-shadow: 0 0 0 0 rgba(244, 63, 107, 0.5);
+  animation: promo-rank-live 1.8s ease-out infinite;
+}
+@keyframes promo-rank-live {
+  0% { box-shadow: 0 0 0 0 rgba(244, 63, 107, 0.5); opacity: 1; }
+  70% { box-shadow: 0 0 0 6px rgba(244, 63, 107, 0); opacity: 0.7; }
+  100% { box-shadow: 0 0 0 0 rgba(244, 63, 107, 0); opacity: 1; }
+}
+
 .rankFilter {
   display: inline-flex;
   gap: 0.15rem;
-  margin-left: auto;
   padding: 0.15rem;
   border-radius: 999px;
   background: #eff1f6;
@@ -3587,12 +3612,22 @@
   height: 100%;
   object-fit: cover;
   display: block;
+  /* Ken Burns — 커버가 아주 느리게 줌인/팬하며 상시 움직임(정적 이미지에 영화적 생동감). */
+  transform-origin: 60% 40%;
+  animation: promo-rank-kenburns 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes promo-rank-kenburns {
+  0% { transform: scale(1.04) translate(0, 0); }
+  100% { transform: scale(1.14) translate(-2%, -2%); }
+}
+/* hover 줌은 커버 래퍼에 — Ken Burns(img)와 레이어 분리해 공존(곱연산). */
+.rankFeatCover {
   transition: transform 600ms var(--ais-ease-expo, ease-out);
   will-change: transform;
 }
-/* hover 시 커버가 살짝 줌인 — 작품을 들여다보는 느낌(앱 FeaturedCard press 미러) */
-.rankFeat:hover .rankFeatImg {
-  transform: scale(1.06);
+.rankFeat:hover .rankFeatCover {
+  transform: scale(1.03);
 }
 /* 커버 위 대각선 광택 스윕 — 진입 후 1회 쓸고 지나감(살아있는 피드 생동감) */
 .rankFeatSheen {
@@ -3709,6 +3744,7 @@
   box-shadow: 0 8px 18px rgba(99, 102, 241, 0.12);
 }
 .rankPostNum {
+  position: relative;
   font-family: var(--ais-font-mono, ui-monospace, monospace);
   font-weight: 700;
   font-size: 0.85rem;
@@ -3858,6 +3894,36 @@
 .rankUpvote:hover .rankCaret {
   transform: translateY(-3px) scale(1.25);
 }
+/* 라이브 틱: 업보트가 막 오른 순간 알약이 번쩍 튄다(인디고 플래시 + scale pop). */
+.rankUpvotePop {
+  animation: promo-rank-pop 650ms var(--ais-ease-expo, ease-out);
+}
+@keyframes promo-rank-pop {
+  0% { transform: scale(1); background: #eef0fe; }
+  30% { transform: scale(1.18); background: #c7ccfb; }
+  100% { transform: scale(1); }
+}
+/* 순위 변동 ▲ — 순위번호 위에 상시 은은히 깜빡(랭킹이 살아 움직이는 긴장감). */
+.rankDelta {
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  margin-left: -4px;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 5px solid #34d399;
+  opacity: 0;
+  animation: promo-rank-delta 3.2s ease-in-out infinite;
+}
+.rankPost:nth-child(2) .rankDelta { animation-delay: 0.9s; }
+.rankPost:nth-child(3) .rankDelta { animation-delay: 1.8s; }
+.rankPost:nth-child(4) .rankDelta { animation-delay: 2.5s; }
+@keyframes promo-rank-delta {
+  0%, 100% { opacity: 0; transform: translateY(2px); }
+  40%, 60% { opacity: 0.85; transform: translateY(-1px); }
+}
 .rankVoteNum {
   font-family: var(--ais-font-mono, ui-monospace, monospace);
   font-weight: 700;
@@ -3932,8 +3998,21 @@
   .rankArrow,
   .rankFeatSheen,
   .inner:global(.is-visible) .rankFeatSheen,
-  .rankTrend {
+  .rankTrend,
+  .rankFeatImg,
+  .rankFeatCover,
+  .rankLiveDot,
+  .rankUpvotePop,
+  .rankDelta {
     animation: none;
+  }
+  /* Ken Burns 정지 시 적당한 줌으로 고정(0 스케일 방지) */
+  .rankFeatImg {
+    transform: scale(1.06);
+  }
+  /* 순위 변동 지표는 reduce 시 숨김(깜빡임 제거) */
+  .rankDelta {
+    opacity: 0;
   }
   /* 화살표는 정적일 때 보이도록 중간 위치 고정 */
   .rankArrow {
