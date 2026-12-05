@@ -4655,15 +4655,18 @@
    → cover가 좌우를 잘라 텍스트가 베젤에 가려지던 문제 해결(메모리 #83: contain+aspect 정합).
    베젤은 적당히(12px)·모서리 둥글게. ⚠️ 공용 .phone/.phoneShot은 PetStage 스코프로만 덮어씀. */
 .petStage .phone {
-  aspect-ratio: 600 / 1251;
+  /* shot(600×1251) 하단의 iOS 홈 인디케이터(~36px)를 프레임 밖으로 잘라내려 비율을 살짝 줄임.
+     좌우는 안 잘리게 가로 비율 근사 유지(600/1215). */
+  aspect-ratio: 600 / 1215;
   padding: 7px;
   border-radius: 42px;
 }
 .petStage .phoneShot {
-  object-fit: contain;
-  /* shot 자체 곡률 하나로만 모서리를 깎고(폰 overflow와 이중 곡률 어긋남 제거),
-     베젤 안쪽 곡률(바깥 42 − 패딩 7 ≈ 35px)에 정확히 맞춰 상/하 모서리 균일하게 담김.
-     폰에는 overflow를 주지 않음 — shot radius 단일 곡률이 모든 모서리를 책임진다. */
+  /* cover + top 정렬: 상단부터 채우고 하단 홈바를 프레임 밖으로 밀어 overflow로 잘라냄.
+     폰 가로 비율이 shot과 거의 같아 좌우 잘림 없음. */
+  object-fit: cover;
+  object-position: top center;
+  /* shot 모서리 곡률 하나로 모든 모서리 담당(베젤 안쪽 곡률 바깥 42 − 패딩 7 ≈ 35px). */
   border-radius: 35px;
   overflow: hidden;
 }
