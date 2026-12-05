@@ -59,6 +59,8 @@ const WAVE_BAR_COUNT = 16;
 
 // 바이브랩 ranking 모티프: 배경에 떠오르는 업보트 상승 화살표 개수(위치 프리셋 rankArrow0~5).
 const RANK_ARROWS = [0, 1, 2, 3, 4, 5];
+// 바이브코딩 무대 분위기 — 배경에 은은히 떠다니는 코드 글리프(위치 프리셋 rankGlyph0~5).
+const RANK_GLYPHS = ['‹/›', '{ }', '< >', '( )', '=>', '[ ]'];
 
 // AI Music 떠다니는 음표 글리프(이모지 아닌 유니코드 음표 — 폰트 렌더 안정).
 const WAVE_NOTES = ['♪', '♫', '♩'];
@@ -338,12 +340,23 @@ export function PromoSection({ service, flip = false }: PromoSectionProps) {
           <>
             <span className={styles.rankGlowA} />
             <span className={styles.rankGlowB} />
+            <span className={styles.rankGlowC} />
             {RANK_ARROWS.map((_, i) => (
               <span
                 key={`ra-${i}`}
                 className={`${styles.rankArrow} ${styles[`rankArrow${i}`]}`}
                 aria-hidden="true"
               />
+            ))}
+            {/* 떠다니는 코드 심볼 — "바이브코딩 무대" 분위기(배경에 녹아드는 글리프). */}
+            {RANK_GLYPHS.map((g, i) => (
+              <span
+                key={`rg-${i}`}
+                className={`${styles.rankGlyph} ${styles[`rankGlyph${i}`]}`}
+                aria-hidden="true"
+              >
+                {g}
+              </span>
             ))}
           </>
         )}
@@ -470,6 +483,25 @@ export function PromoSection({ service, flip = false }: PromoSectionProps) {
               primaryStore={service.links.webIsLegal}
               className={styles.badges}
             />
+
+            {/* 바이브랩 전용: 좌하단 코드 터미널 위젯 — 바이브코딩 정체성 + 빈 공간 채움. */}
+            {promo.rankingFeed && (
+              <div className={styles.vibeTerminal} aria-hidden="true">
+                <span className={styles.vibeTermBar}>
+                  <span className={styles.vibeTermDot} />
+                  <span className={styles.vibeTermDot} />
+                  <span className={styles.vibeTermDot} />
+                  <span className={styles.vibeTermTitle}>vibe — zsh</span>
+                </span>
+                <span className={styles.vibeTermBody}>
+                  <span className={styles.vibeTermLine}>
+                    <span className={styles.vibeTermPrompt}>$</span>
+                    <span className={styles.vibeTermCmd}>npm create vibe@latest</span>
+                  </span>
+                  <span className={styles.vibeTermOut}>✓ 작품 준비 완료 — 랭킹에 올릴 시간</span>
+                </span>
+              </div>
+            )}
 
             {promo.disclaimer && (
               <p className={styles.disclaimer}>{promo.disclaimer}</p>

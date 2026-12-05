@@ -3947,19 +3947,33 @@
   animation: promo-rank-glow 18s var(--ais-ease-expo, ease-in-out) infinite alternate;
 }
 .rankGlowA {
-  top: 4%;
-  right: 6%;
-  width: 46%;
-  height: 54%;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.26) 0%, transparent 66%);
+  top: -4%;
+  right: 2%;
+  width: 56%;
+  height: 66%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.42) 0%, transparent 64%);
 }
 .rankGlowB {
-  bottom: 4%;
-  left: 6%;
-  width: 44%;
-  height: 52%;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.22) 0%, transparent 64%);
+  bottom: -6%;
+  left: -2%;
+  width: 54%;
+  height: 64%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.36) 0%, transparent 62%);
   animation-direction: alternate-reverse;
+}
+/* 중앙 민트 스파크 광원 — 3색 메시로 라이트 무대에 깊이 부여(앱 spark 컬러). */
+.rankGlowC {
+  position: absolute;
+  top: 38%;
+  left: 34%;
+  width: 40%;
+  height: 44%;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(26px);
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.22) 0%, transparent 66%);
+  animation: promo-rank-glow 22s var(--ais-ease-expo, ease-in-out) infinite alternate;
+  will-change: transform, opacity;
 }
 @keyframes promo-rank-glow {
   0% { transform: translate3d(-2%, 1%, 0) scale(1); opacity: 0.6; }
@@ -3986,16 +4000,54 @@
 .rankArrow5 { left: 90%; width: 9px; height: 9px; animation-delay: 2000ms; }
 @keyframes promo-rank-rise {
   0% { transform: translateY(100%) scale(0.8); opacity: 0; }
-  20% { opacity: 0.5; }
-  80% { opacity: 0.35; }
-  100% { transform: translateY(-40%) scale(1); opacity: 0; }
+  20% { opacity: 0.85; }
+  80% { opacity: 0.6; }
+  100% { transform: translateY(-120%) scale(1); opacity: 0; }
+}
+
+/* 떠다니는 코드 글리프 — 바이브코딩 무대 분위기. 배경에 은은히 부유. */
+.rankGlyph {
+  position: absolute;
+  pointer-events: none;
+  font-family: var(--ais-font-mono, ui-monospace, monospace);
+  font-weight: 700;
+  color: #6366f1;
+  opacity: 0.14;
+  user-select: none;
+  animation: promo-rank-float 9s ease-in-out infinite;
+  will-change: transform;
+}
+.rankGlyph0 { top: 16%; left: 8%; font-size: 2.2rem; animation-delay: 0ms; }
+.rankGlyph1 { top: 62%; left: 16%; font-size: 1.6rem; color: #8b5cf6; animation-delay: 1600ms; }
+.rankGlyph2 { top: 30%; left: 40%; font-size: 1.3rem; animation-delay: 3200ms; }
+.rankGlyph3 { top: 74%; left: 46%; font-size: 1.9rem; color: #34d399; opacity: 0.12; animation-delay: 800ms; }
+.rankGlyph4 { top: 10%; left: 58%; font-size: 1.4rem; color: #8b5cf6; animation-delay: 2400ms; }
+.rankGlyph5 { top: 50%; left: 4%; font-size: 1.7rem; animation-delay: 4000ms; }
+@keyframes promo-rank-float {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-14px) rotate(4deg); }
+}
+
+/* 배경 메시 — 라이트 무대에 인디고/바이올렛/민트 3색 그라데이션(흰 평면 → 분위기). */
+.motif_ranking.section::before,
+:global(#promo-vibelab) .decor::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 18% 20%, rgba(99, 102, 241, 0.1) 0%, transparent 70%),
+    radial-gradient(55% 45% at 85% 75%, rgba(139, 92, 246, 0.1) 0%, transparent 70%),
+    radial-gradient(45% 40% at 60% 40%, rgba(52, 211, 153, 0.07) 0%, transparent 72%);
 }
 
 /* 접근성: 모션 최소화 시 랭킹 배경·카드 애니 전부 정지(정적 배치 유지) */
 @media (prefers-reduced-motion: reduce) {
   .rankGlowA,
   .rankGlowB,
+  .rankGlowC,
   .rankArrow,
+  .rankGlyph,
   .rankFeatSheen,
   .inner:global(.is-visible) .rankFeatSheen,
   .rankTrend,
@@ -4028,6 +4080,162 @@
   .rankPostThumb img,
   .rankCaret,
   .rankUpvote {
+    transition: none;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   바이브랩 좌측 무대 강화 — 터미널 위젯 · highlights 칩 생동감 · 헤드라인
+   전부 :global(#promo-vibelab) 스코프 → 타 서비스 회귀 0.
+   ════════════════════════════════════════════════════════════════ */
+
+/* ── 좌하단 코드 터미널 위젯 ── */
+.vibeTerminal {
+  margin-top: 1.25rem;
+  max-width: 340px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #15171d;
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  box-shadow:
+    0 12px 30px rgba(99, 102, 241, 0.2),
+    0 2px 8px rgba(18, 20, 25, 0.1);
+  font-family: var(--ais-font-mono, ui-monospace, monospace);
+}
+.vibeTermBar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.7rem;
+  background: #1c1f26;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.vibeTermDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #3a3f4b;
+}
+.vibeTermDot:nth-child(1) { background: #ff5f57; }
+.vibeTermDot:nth-child(2) { background: #febc2e; }
+.vibeTermDot:nth-child(3) { background: #28c840; }
+.vibeTermTitle {
+  margin-left: auto;
+  font-size: 0.62rem;
+  color: #6b7280;
+}
+.vibeTermBody {
+  display: block;
+  padding: 0.7rem 0.8rem 0.8rem;
+  font-size: 0.74rem;
+  line-height: 1.7;
+}
+.vibeTermLine {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+.vibeTermPrompt {
+  color: #34d399;
+  font-weight: 700;
+}
+/* 커맨드 타이핑 — steps()로 한 글자씩 + 커서 깜빡(진입 후 1회, 그 뒤 커서만). */
+.vibeTermCmd {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  color: #e0e3e5;
+  border-right: 2px solid #6366f1;
+  width: 0;
+}
+.inner:global(.is-visible) .vibeTermCmd {
+  animation:
+    promo-vibe-type 1.6s steps(22, end) 400ms forwards,
+    promo-vibe-caret 0.8s step-end infinite;
+}
+@keyframes promo-vibe-type {
+  from { width: 0; }
+  to { width: 13.5ch; }
+}
+@keyframes promo-vibe-caret {
+  0%, 100% { border-color: #6366f1; }
+  50% { border-color: transparent; }
+}
+.vibeTermOut {
+  display: block;
+  margin-top: 0.2rem;
+  color: #8a91a0;
+  opacity: 0;
+}
+.inner:global(.is-visible) .vibeTermOut {
+  animation: promo-vibe-out 400ms ease 2100ms forwards;
+}
+@keyframes promo-vibe-out {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── highlights 칩 생동감(바이브랩 스코프) ── */
+:global(#promo-vibelab) .highlight {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, #ffffff 0%, #f4f5ff 100%);
+  border-color: rgba(99, 102, 241, 0.2);
+  transition:
+    transform 220ms var(--ais-ease-spring, ease),
+    box-shadow 220ms var(--ais-ease-expo, ease),
+    border-color 220ms ease;
+}
+:global(#promo-vibelab) .highlight:hover {
+  transform: translateY(-4px);
+  border-color: rgba(99, 102, 241, 0.5);
+  box-shadow: 0 12px 26px rgba(99, 102, 241, 0.22);
+}
+/* 칩 아이콘에 인디고 글로우 + hover 시 점등 */
+:global(#promo-vibelab) .highlightIcon {
+  filter: drop-shadow(0 2px 6px rgba(99, 102, 241, 0.3));
+  transition: transform 220ms var(--ais-ease-spring, ease);
+}
+:global(#promo-vibelab) .highlight:hover .highlightIcon {
+  transform: scale(1.2) rotate(-6deg);
+}
+/* 칩 상단 인디고 광택 라인 */
+:global(#promo-vibelab) .highlight::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #6366f1, #8b5cf6, transparent);
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+:global(#promo-vibelab) .highlight:hover::after {
+  opacity: 1;
+}
+
+/* ── 헤드라인 accent 강화(바이브랩 스코프) — "랭킹에"에 그라데이션 + 밑줄 광택 ── */
+:global(#promo-vibelab) .accent {
+  background: linear-gradient(120deg, #6366f1 0%, #8b5cf6 50%, #34d399 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(#promo-vibelab) .vibeTermCmd {
+    animation: none;
+    width: 13.5ch;
+    border-right-color: transparent;
+  }
+  :global(#promo-vibelab) .vibeTermOut {
+    animation: none;
+    opacity: 1;
+  }
+  :global(#promo-vibelab) .highlight {
     transition: none;
   }
 }
