@@ -4643,11 +4643,25 @@
 /* PetStage 내 폰은 약간 축소 — 주변 핀/말풍선 공간 확보(공용 .phone은 불변). */
 /* 폰은 원래 크기에 가깝게(너무 작으면 허전) — 공용 .phone(88%/400px)보다 약간만 축소. */
 .petStage .phone {
-  width: min(94%, 460px);
+  width: min(98%, 500px);
 }
-.petStage .petPlatform { width: 60%; }
+.petStage .petPlatform { width: 62%; }
 @media (max-width: 860px) {
-  .petStage .phone { width: min(82%, 340px); }
+  .petStage .phone { width: min(80%, 332px); }
+}
+/* myPet 전용: 베젤을 두껍게 + 모서리를 더 둥글게 — '둥근 스크린 안에 담긴' 실제 폰 느낌.
+   콘텐츠가 둥근 스크린 경계에서 조금 떨어져 붙음이 완화된다(흰 띠 inset보다 자연스러움).
+   ⚠️ .phone/.phoneShot은 공용이라 PetStage 스코프로만 덮어써 다른 서비스 폰목업 불변. */
+.petStage .phone {
+  padding: 15px;
+  border-radius: 54px;
+}
+.petStage .phoneShot {
+  border-radius: 40px;
+}
+/* 두꺼운 베젤에 맞춰 노치도 살짝 아래로 */
+.petStage .phoneNotch {
+  top: 20px;
 }
 
 /* 핀을 폰 래퍼(petFloat) 기준으로 폰 모서리 바깥에 배치 — 폰과 상대 위치 고정(겹침 해소). */
@@ -4663,8 +4677,8 @@
 /* 핀이 폰 모서리에 걸치는 정도라 패딩 소폭만(폰 키울 공간 확보). */
 .petStage { padding: 1.5rem 5%; }
 @media (max-width: 860px) {
-  .petStage { padding: 1.5rem 12%; }
-  .petFloat .petPinTL { top: -4%; left: -10%; }
-  .petFloat .petPinTR { top: 8%; right: -10%; }
-  .petFloat .petChat { left: -8%; }
+  .petStage { padding: 1.5rem 13%; }
+  .petFloat .petPinTL { top: -7%; left: -13%; }
+  .petFloat .petPinTR { top: 5%; right: -13%; }
+  .petFloat .petChat { left: -10%; }
 }
