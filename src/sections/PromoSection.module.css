@@ -4649,19 +4649,20 @@
 @media (max-width: 860px) {
   .petStage .phone { width: min(80%, 332px); }
 }
-/* myPet 전용: 베젤을 두껍게 + 모서리를 더 둥글게 — '둥근 스크린 안에 담긴' 실제 폰 느낌.
-   콘텐츠가 둥근 스크린 경계에서 조금 떨어져 붙음이 완화된다(흰 띠 inset보다 자연스러움).
-   ⚠️ .phone/.phoneShot은 공용이라 PetStage 스코프로만 덮어써 다른 서비스 폰목업 불변. */
+/* myPet 전용: 폰 프레임 비율을 shot 실제 비율(600×1251)에 정확히 맞추고 object-fit: contain.
+   → cover가 좌우를 잘라 텍스트가 베젤에 가려지던 문제 해결(메모리 #83: contain+aspect 정합).
+   베젤은 적당히(12px)·모서리 둥글게. ⚠️ 공용 .phone/.phoneShot은 PetStage 스코프로만 덮어씀. */
 .petStage .phone {
-  padding: 15px;
-  border-radius: 54px;
+  aspect-ratio: 600 / 1251;
+  padding: 12px;
+  border-radius: 50px;
 }
 .petStage .phoneShot {
-  border-radius: 40px;
+  object-fit: contain;
+  border-radius: 38px;
 }
-/* 두꺼운 베젤에 맞춰 노치도 살짝 아래로 */
 .petStage .phoneNotch {
-  top: 20px;
+  top: 18px;
 }
 
 /* 핀을 폰 래퍼(petFloat) 기준으로 폰 모서리 바깥에 배치 — 폰과 상대 위치 고정(겹침 해소). */
