@@ -4645,7 +4645,7 @@
 .petStage .phone {
   /* box-border로 패딩 포함 폭 고정(content-box면 padding이 밖으로 더해져 실측이 커짐). */
   box-sizing: border-box;
-  width: min(92%, 440px);
+  width: min(80%, 360px);
 }
 .petStage .petPlatform { width: 62%; }
 @media (max-width: 860px) {
