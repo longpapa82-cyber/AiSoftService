@@ -4656,13 +4656,14 @@
   aspect-ratio: 600 / 1251;
   padding: 7px;
   border-radius: 42px;
-  /* 넘치는 shot을 폰 프레임이 잘라 베젤 밖 삐져나옴 방지(상단 모서리 튀어나옴 해결). */
-  overflow: hidden;
 }
 .petStage .phoneShot {
   object-fit: contain;
-  /* shot 모서리를 베젤 안쪽 곡률(42-7≈35px)에 맞춰 베젤에 딱 들어맞게 — 삐져나옴·과잉잘림 균형. */
+  /* shot 자체 곡률 하나로만 모서리를 깎고(폰 overflow와 이중 곡률 어긋남 제거),
+     베젤 안쪽 곡률(바깥 42 − 패딩 7 ≈ 35px)에 정확히 맞춰 상/하 모서리 균일하게 담김.
+     폰에는 overflow를 주지 않음 — shot radius 단일 곡률이 모든 모서리를 책임진다. */
   border-radius: 35px;
+  overflow: hidden;
 }
 .petStage .phoneNotch {
   top: 10px;
