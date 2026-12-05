@@ -4641,34 +4641,30 @@
 }
 
 /* PetStage 내 폰은 약간 축소 — 주변 핀/말풍선 공간 확보(공용 .phone은 불변). */
+/* 폰은 원래 크기에 가깝게(너무 작으면 허전) — 공용 .phone(88%/400px)보다 약간만 축소. */
 .petStage .phone {
-  width: min(66%, 300px);
+  width: min(80%, 350px);
 }
-/* 핀을 폰 경계 밖으로 — 겹침 해소(폰이 작아진 만큼 여백 생김). */
-.petStage .petPinTL { top: 8%; left: 2%; }
-.petStage .petPinTR { top: 16%; right: 2%; }
-.petStage .petPinBL { bottom: 24%; left: 0%; }
-.petStage .petPinBR { bottom: 12%; right: 1%; }
-.petStage .petChat { left: 0%; bottom: 0%; max-width: 54%; }
-.petStage .petPlatform { width: 46%; }
+.petStage .petPlatform { width: 52%; }
 @media (max-width: 860px) {
-  .petStage .phone { width: min(60%, 260px); }
+  .petStage .phone { width: min(72%, 300px); }
 }
 
 /* 핀을 폰 래퍼(petFloat) 기준으로 폰 모서리 바깥에 배치 — 폰과 상대 위치 고정(겹침 해소). */
 .petFloat {
   position: relative;
 }
-.petFloat .petPinTL { top: 12%; left: -22%; right: auto; }
-.petFloat .petPinTR { top: 6%; right: -20%; left: auto; }
-.petFloat .petPinBL { bottom: 28%; left: -20%; right: auto; }
-.petFloat .petPinBR { bottom: 16%; right: -18%; left: auto; }
-.petFloat .petChat { left: -16%; bottom: 4%; max-width: 48%; }
-/* 폰이 작아졌으니 petStage 패딩으로 핀 바깥 여백 확보(오버플로 방지). */
-.petStage { padding: 1.5rem 18%; }
+/* 핀은 폰 꼭짓점 바깥에 살짝 걸치게 — 폰이 커졌으니 모서리에 배치(겹침 최소·허전함 해소). */
+.petFloat .petPinTL { top: 4%; left: -16%; right: auto; }
+.petFloat .petPinTR { top: 14%; right: -15%; left: auto; }
+.petFloat .petPinBL { bottom: 30%; left: -15%; right: auto; }
+.petFloat .petPinBR { bottom: 18%; right: -14%; left: auto; }
+.petFloat .petChat { left: -12%; bottom: 2%; max-width: 50%; }
+/* 핀이 폰 모서리에 걸치는 정도라 패딩 소폭만(폰 키울 공간 확보). */
+.petStage { padding: 1.5rem 11%; }
 @media (max-width: 860px) {
-  .petStage { padding: 1.5rem 14%; }
-  .petFloat .petPinTL { left: -16%; }
-  .petFloat .petPinTR { right: -14%; }
-  .petFloat .petChat { left: -10%; }
+  .petStage { padding: 1.5rem 12%; }
+  .petFloat .petPinTL { top: -4%; left: -10%; }
+  .petFloat .petPinTR { top: 8%; right: -10%; }
+  .petFloat .petChat { left: -8%; }
 }
