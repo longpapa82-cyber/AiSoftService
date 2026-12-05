@@ -1207,6 +1207,8 @@ function FeaturedWork({ work }: { work: RankWork }) {
           decoding="async"
         />
         <span className={styles.rankFeatScrim} aria-hidden="true" />
+        {/* 커버 위 광택 스윕 — "지금 막 오른 작품"의 생동감(진입 1회, reduce-motion 정지) */}
+        <span className={styles.rankFeatSheen} aria-hidden="true" />
         <div className={styles.rankFeatTop}>
           <span className={styles.rankFeatBadge}>🏆 #1 TODAY</span>
           <span className={styles.rankFeatKick}>{work.type.toUpperCase()}</span>
@@ -1244,6 +1246,8 @@ function FeaturedWork({ work }: { work: RankWork }) {
  */
 function PostWork({ work, color }: { work: RankWork; color: string }) {
   const [voteRef, votes] = useCountUp<HTMLSpanElement>(work.votes, { durationMs: 1400 });
+  // 앱 PostCard: votes>250이면 🔥 트렌딩(활발히 오르는 작품).
+  const trending = work.votes > 250;
   return (
     <li className={styles.rankPost}>
       <span className={styles.rankPostNum} style={{ '--rank-color': color } as CSSProperties}>
@@ -1256,6 +1260,11 @@ function PostWork({ work, color }: { work: RankWork; color: string }) {
           loading="lazy"
           decoding="async"
         />
+        {trending && (
+          <span className={styles.rankTrend} aria-hidden="true">
+            🔥
+          </span>
+        )}
       </span>
       <span className={styles.rankPostInfo}>
         <span className={styles.rankPostTitleRow}>
@@ -1280,7 +1289,7 @@ function PostWork({ work, color }: { work: RankWork; color: string }) {
 /**
  * 바이브랩 전용 "랭킹 피드" 비주얼 — Product Hunt형 작품 공유의 핵심 루프(등록→업보트→랭킹)를
  * 실제 앱 화면처럼 재현(숨통 breathCard·로픽 analysisCard와 동급 시그니처).
- * 앱 FeedScreen 그대로: #1=FeaturedCard(커버 히어로), #2·#3=PostCard(썸네일 리스트).
+ * 앱 FeedScreen 그대로: #1=FeaturedCard(커버 히어로), #2~#5=PostCard(썸네일 리스트, stagger 등장).
  * 작품·커버·수치는 홍보웹 Showcase(= 앱 data.ts POSTS 미러)의 예시 데이터 — disclaimer에 명시.
  */
 function RankingFeedVisual({
@@ -1290,8 +1299,9 @@ function RankingFeedVisual({
 }) {
   if (!data) return null;
   const colors = data.rankColors ?? { gold: '#c8921c', silver: '#8a93a3', bronze: '#a66a3a' };
-  const colorFor = (rank: 1 | 2 | 3) =>
-    rank === 1 ? colors.gold : rank === 2 ? colors.silver : colors.bronze;
+  // 1~3위는 금/은/동 위계색, 4위 이하는 중립색(은은한 그레이) — 앱 C.rank 미러.
+  const colorFor = (rank: number) =>
+    rank === 1 ? colors.gold : rank === 2 ? colors.silver : rank === 3 ? colors.bronze : '#aeb6c4';
   const featured = data.works.find((w) => w.rank === 1);
   const rest = data.works.filter((w) => w.rank !== 1);
   return (
@@ -1309,7 +1319,7 @@ function RankingFeedVisual({
         </span>
       </div>
       {featured && <FeaturedWork work={featured} />}
-      <ul className={styles.rankList}>
+      <ul className={`${styles.rankList} reveal-stagger`}>
         {rest.map((w) => (
           <PostWork key={w.name} work={w} color={colorFor(w.rank)} />
         ))}

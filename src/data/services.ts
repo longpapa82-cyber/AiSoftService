@@ -335,10 +335,10 @@ export interface ServicePromo {
   rankingFeed?: {
     /** 피드 상단 라벨(기본 "This Week's Vibes") */
     title?: string;
-    /** 랭킹 작품 목록(상위 3개 권장) — 투표수 내림차순. */
+    /** 랭킹 작품 목록(상위 5개 권장) — 투표수 내림차순. */
     works: {
-      /** 순위(1·2·3) — 금/은/동 위계색 배지. */
-      rank: 1 | 2 | 3;
+      /** 순위(1~N). 1~3위는 금/은/동 위계색, 4위 이하는 중립색 배지. */
+      rank: number;
       /** 작품명 */
       name: string;
       /** 한 줄 태그라인 */
@@ -1649,6 +1649,28 @@ export const SERVICES: AppService[] = [
             tags: ['디자인', 'CSS'],
             cover:
               'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&q=80&auto=format&fit=crop',
+          },
+          {
+            rank: 4,
+            name: 'Lumina',
+            tagline: 'AI 레시피 추천 — 냉장고 재료로 요리 완성',
+            maker: 'jiwon.dev',
+            votes: 284,
+            type: 'web',
+            tags: ['AI', 'React'],
+            cover:
+              'https://images.unsplash.com/photo-1495195134817-aeb325a55b65?w=400&q=80&auto=format&fit=crop',
+          },
+          {
+            rank: 5,
+            name: 'Breathe',
+            tagline: '호흡 애니메이션 명상 타이머',
+            maker: 'minho',
+            votes: 224,
+            type: 'app',
+            tags: ['웰니스'],
+            cover:
+              'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=400&q=80&auto=format&fit=crop',
           },
         ],
       },
