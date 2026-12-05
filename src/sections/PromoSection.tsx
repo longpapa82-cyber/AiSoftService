@@ -35,6 +35,60 @@ function PhoneMockup({
   );
 }
 
+// myPet 전용 무대 데이터 — 폰 주변에 떠다니는 펫 시설 핀(앱 "내 주변 시설" 서사).
+const PET_PINS: { icon: string; label: string; dist: string; pos: string }[] = [
+  { icon: '🏥', label: '동물병원', dist: '320m', pos: 'petPinTL' },
+  { icon: '✂️', label: '미용', dist: '540m', pos: 'petPinTR' },
+  { icon: '☕', label: '펫카페', dist: '1.2km', pos: 'petPinBL' },
+  { icon: '🏨', label: '호텔', dist: '2.1km', pos: 'petPinBR' },
+];
+// 폰 주변에 떠다니는 펫 이모지(가벼운 장식).
+const PET_EMOJIS: { emoji: string; pos: string }[] = [
+  { emoji: '🐾', pos: 'petEmoji0' },
+  { emoji: '🦴', pos: 'petEmoji1' },
+  { emoji: '🐶', pos: 'petEmoji2' },
+];
+
+/**
+ * myPet 전용 폰 무대 — 폰목업(공용, 앱 화면 재현)을 유지하면서 주변을 풍성하게:
+ * 떠다니는 펫 시설 핀 4종 + AI 건강 상담 말풍선 + 펫 이모지 + 글래스 받침대.
+ * 폰은 래퍼(.petStage)에서 상시 부유(PhoneMockup의 useTilt hover와 속성 분리로 공존).
+ */
+function PetStage({ shot, alt }: { shot: string; alt: string }) {
+  return (
+    <div className={styles.petStage}>
+      {/* 글래스 받침대 — 폰이 빛나는 플랫폼 위에 선 느낌 */}
+      <span className={styles.petPlatform} aria-hidden="true" />
+      {/* 떠다니는 펫 이모지(배경) */}
+      {PET_EMOJIS.map((e) => (
+        <span key={e.pos} className={`${styles.petEmoji} ${styles[e.pos]}`} aria-hidden="true">
+          {e.emoji}
+        </span>
+      ))}
+      {/* 폰 부유 래퍼 — 상시 bob, 안쪽 PhoneMockup은 hover 틸트.
+          핀·말풍선은 이 래퍼 기준으로 폰 모서리 바깥에 배치(폰과 상대 위치 고정). */}
+      <div className={styles.petFloat}>
+        <PhoneMockup shot={shot} alt={alt} />
+        {/* 떠다니는 펫 시설 핀 — 폰 모서리 바깥 */}
+        {PET_PINS.map((pin) => (
+          <span key={pin.label} className={`${styles.petPin} ${styles[pin.pos]}`} aria-hidden="true">
+            <span className={styles.petPinIcon}>{pin.icon}</span>
+            <span className={styles.petPinText}>
+              <strong>{pin.label}</strong>
+              <em>{pin.dist}</em>
+            </span>
+          </span>
+        ))}
+        {/* AI 건강 상담 말풍선 — 폰 좌하단 바깥 */}
+        <span className={styles.petChat} aria-hidden="true">
+          <span className={styles.petChatDot} />
+          AI 건강 상담 · 우리 아이 괜찮을까요?
+        </span>
+      </div>
+    </div>
+  );
+}
+
 /**
  * FitSnap(cloth) 모티프용 의류 라인 아이콘 path — fitsnap 홍보웹 BgApparel의 ICONS 재사용.
  * 둥근 join·부드러운 곡선으로 톤 통일. 배경에 은은히 떠다니며 "옷장/피팅룸" 분위기를 만든다.
@@ -660,12 +714,18 @@ export function PromoSection({ service, flip = false }: PromoSectionProps) {
                 )}
               </div>
             ) : promo.shot ? (
-              /* 실제 앱 홈 화면 스크린샷 → 폰 프레임 목업 (myPet) */
-              <PhoneMockup
-                shot={promo.shot}
-                alt={`${service.name} 앱 화면`}
-                shotBadge={promo.shotBadge}
-              />
+              service.id === 'mypet' ? (
+                /* myPet 전용 무대: 폰 주변에 펫 시설 핀·AI 상담 말풍선·펫 이모지·글래스 받침.
+                   폰목업 자체는 공용 컴포넌트 그대로(앱 화면 재현 불변), 주변만 풍성하게. */
+                <PetStage shot={promo.shot} alt={`${service.name} 앱 화면`} />
+              ) : (
+                /* 실제 앱 홈 화면 스크린샷 → 폰 프레임 목업 (공용) */
+                <PhoneMockup
+                  shot={promo.shot}
+                  alt={`${service.name} 앱 화면`}
+                  shotBadge={promo.shotBadge}
+                />
+              )
             ) : promo.mascot || promo.mascotComponent ? (
               /* 마스코트 히어로 + 기분 칩 + 스텝 (myToday: 새싹 성장 서사) */
               <div className={styles.growCard}>

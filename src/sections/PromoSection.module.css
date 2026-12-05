@@ -4467,3 +4467,208 @@
     opacity: 0;
   }
 }
+
+/* ════════════════════════════════════════════════════════════════
+   myPet 전용 폰 무대(PetStage) — 폰 주변 떠다니는 시설 핀·AI 말풍선·이모지·받침.
+   폰목업 자체는 공용 컴포넌트 불변. 전부 파일 스코프(PetStage는 myPet만 렌더).
+   ════════════════════════════════════════════════════════════════ */
+.petStage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 0;
+}
+
+/* 폰 상시 부유 — 래퍼에 bob(자식 .phone의 hover 틸트와 속성 레이어 분리). */
+.petFloat {
+  position: relative;
+  z-index: 2;
+  animation: promo-pet-float 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes promo-pet-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+/* 글래스 받침대 — 폰 아래 빛나는 타원 플랫폼 */
+.petPlatform {
+  position: absolute;
+  bottom: 6%;
+  left: 50%;
+  width: 62%;
+  height: 46px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(193, 154, 91, 0.35) 0%, transparent 70%);
+  filter: blur(8px);
+  z-index: 1;
+  animation: promo-pet-platform 5.5s ease-in-out infinite;
+}
+@keyframes promo-pet-platform {
+  0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.8; }
+  50% { transform: translateX(-50%) scale(0.9); opacity: 0.55; }
+}
+
+/* 떠다니는 펫 시설 핀 — 유리 pill(아이콘 + 이름 + 거리) */
+.petPin {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(193, 154, 91, 0.3);
+  box-shadow: 0 8px 20px rgba(193, 154, 91, 0.22), 0 2px 6px rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: promo-pet-pinfloat 6s ease-in-out infinite;
+  will-change: transform;
+}
+.petPinIcon {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.petPinText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.petPinText strong {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #2e5d4b;
+}
+.petPinText em {
+  font-style: normal;
+  font-family: var(--ais-font-mono, ui-monospace, monospace);
+  font-size: 0.6rem;
+  color: #c19a5b;
+}
+/* 핀 위치 프리셋 — 폰을 가리지 않게 네 모서리 밖에 */
+.petPinTL { top: 10%; left: -6%; animation-delay: 0s; }
+.petPinTR { top: 20%; right: -8%; animation-delay: 1.2s; }
+.petPinBL { bottom: 26%; left: -8%; animation-delay: 2.4s; }
+.petPinBR { bottom: 14%; right: -6%; animation-delay: 0.6s; }
+@keyframes promo-pet-pinfloat {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-9px) rotate(1deg); }
+}
+
+/* 떠다니는 펫 이모지(배경 장식) */
+.petEmoji {
+  position: absolute;
+  z-index: 1;
+  font-size: 1.5rem;
+  opacity: 0.5;
+  animation: promo-pet-emoji 8s ease-in-out infinite;
+  will-change: transform;
+}
+.petEmoji0 { top: 6%; left: 24%; animation-delay: 0s; }
+.petEmoji1 { bottom: 10%; right: 20%; font-size: 1.2rem; animation-delay: 2s; }
+.petEmoji2 { top: 40%; right: 2%; font-size: 1.3rem; animation-delay: 4s; }
+@keyframes promo-pet-emoji {
+  0%, 100% { transform: translateY(0) rotate(-6deg); opacity: 0.4; }
+  50% { transform: translateY(-16px) rotate(6deg); opacity: 0.7; }
+}
+
+/* AI 건강 상담 말풍선 — 폰 좌하단에 떠오름 */
+.petChat {
+  position: absolute;
+  z-index: 3;
+  left: -4%;
+  bottom: 2%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 62%;
+  padding: 0.5rem 0.75rem;
+  border-radius: 16px 16px 16px 4px;
+  background: linear-gradient(135deg, #2f7d5e, #3a9b74);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  box-shadow: 0 10px 24px rgba(47, 125, 94, 0.3);
+  animation: promo-pet-chat 6.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.petChatDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a8f0d0;
+  flex: none;
+  box-shadow: 0 0 0 0 rgba(168, 240, 208, 0.6);
+  animation: promo-pet-chatdot 1.6s ease-out infinite;
+}
+@keyframes promo-pet-chat {
+  0%, 100% { transform: translateY(0); opacity: 0.95; }
+  50% { transform: translateY(-7px); opacity: 1; }
+}
+@keyframes promo-pet-chatdot {
+  0% { box-shadow: 0 0 0 0 rgba(168, 240, 208, 0.6); }
+  70% { box-shadow: 0 0 0 7px rgba(168, 240, 208, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(168, 240, 208, 0); }
+}
+
+/* 모바일: 핀이 폰 밖으로 많이 나가지 않게 축소·일부 숨김 */
+@media (max-width: 860px) {
+  .petPin { padding: 0.3rem 0.45rem; }
+  .petPinTL { left: -2%; }
+  .petPinTR { right: -2%; }
+  .petPinBL { left: -2%; }
+  .petPinBR { right: -2%; }
+  .petChat { max-width: 70%; font-size: 0.66rem; }
+}
+@media (max-width: 520px) {
+  /* 아주 좁은 화면: 측면 핀 2개만 유지(상단), 하단 핀 숨김(겹침 방지) */
+  .petPinBL, .petPinBR { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petFloat,
+  .petPlatform,
+  .petPin,
+  .petEmoji,
+  .petChat,
+  .petChatDot {
+    animation: none;
+  }
+}
+
+/* PetStage 내 폰은 약간 축소 — 주변 핀/말풍선 공간 확보(공용 .phone은 불변). */
+.petStage .phone {
+  width: min(66%, 300px);
+}
+/* 핀을 폰 경계 밖으로 — 겹침 해소(폰이 작아진 만큼 여백 생김). */
+.petStage .petPinTL { top: 8%; left: 2%; }
+.petStage .petPinTR { top: 16%; right: 2%; }
+.petStage .petPinBL { bottom: 24%; left: 0%; }
+.petStage .petPinBR { bottom: 12%; right: 1%; }
+.petStage .petChat { left: 0%; bottom: 0%; max-width: 54%; }
+.petStage .petPlatform { width: 46%; }
+@media (max-width: 860px) {
+  .petStage .phone { width: min(60%, 260px); }
+}
+
+/* 핀을 폰 래퍼(petFloat) 기준으로 폰 모서리 바깥에 배치 — 폰과 상대 위치 고정(겹침 해소). */
+.petFloat {
+  position: relative;
+}
+.petFloat .petPinTL { top: 12%; left: -22%; right: auto; }
+.petFloat .petPinTR { top: 6%; right: -20%; left: auto; }
+.petFloat .petPinBL { bottom: 28%; left: -20%; right: auto; }
+.petFloat .petPinBR { bottom: 16%; right: -18%; left: auto; }
+.petFloat .petChat { left: -16%; bottom: 4%; max-width: 48%; }
+/* 폰이 작아졌으니 petStage 패딩으로 핀 바깥 여백 확보(오버플로 방지). */
+.petStage { padding: 1.5rem 18%; }
+@media (max-width: 860px) {
+  .petStage { padding: 1.5rem 14%; }
+  .petFloat .petPinTL { left: -16%; }
+  .petFloat .petPinTR { right: -14%; }
+  .petFloat .petChat { left: -10%; }
+}
