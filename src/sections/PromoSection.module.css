@@ -4239,3 +4239,152 @@
     transition: none;
   }
 }
+
+/* ════════════════════════════════════════════════════════════════
+   myPet·내새끼 섹션 "안전 강화" — 배경 무대 + 칩 생동감 + motif 강화.
+   폰목업·스타그리드·카피 등 브랜드 룸 자체 디자인은 불변(금역).
+   전부 :global(#promo-*) 스코프 → 타 서비스 회귀 0.
+   ════════════════════════════════════════════════════════════════ */
+
+/* ── myPet: 배경 광원(샴페인골드+코랄, 라이트 무대 깊이) ── */
+:global(#promo-mypet) .decor::before,
+:global(#promo-mypet) .decor::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(30px);
+  will-change: transform, opacity;
+  animation: promo-pet-glow 16s var(--ais-ease-expo, ease-in-out) infinite alternate;
+}
+:global(#promo-mypet) .decor::before {
+  top: 2%;
+  right: 8%;
+  width: 46%;
+  height: 52%;
+  background: radial-gradient(circle, rgba(193, 154, 91, 0.28) 0%, transparent 66%);
+}
+:global(#promo-mypet) .decor::after {
+  bottom: 0%;
+  left: 4%;
+  width: 44%;
+  height: 50%;
+  background: radial-gradient(circle, rgba(255, 107, 92, 0.2) 0%, transparent 64%);
+  animation-direction: alternate-reverse;
+}
+@keyframes promo-pet-glow {
+  0% { transform: translate3d(-2%, 1%, 0) scale(1); opacity: 0.7; }
+  100% { transform: translate3d(2%, -2%, 0) scale(1.1); opacity: 1; }
+}
+
+/* myPet paw 상시화 — 진입 1회 점등 → 발자국이 계속 걸어가는 순환(산책이 이어짐). */
+:global(#promo-mypet) .pawStep {
+  animation: promo-paw-walk 5s ease-in-out infinite;
+}
+:global(#promo-mypet) .pawStep0 { animation-delay: 0s; }
+:global(#promo-mypet) .pawStep1 { animation-delay: 0.5s; }
+:global(#promo-mypet) .pawStep2 { animation-delay: 1s; }
+:global(#promo-mypet) .pawStep3 { animation-delay: 1.5s; }
+:global(#promo-mypet) .pawStep4 { animation-delay: 2s; }
+@keyframes promo-paw-walk {
+  0%, 70%, 100% { opacity: 0; transform: translateY(4px) scale(0.9); }
+  20%, 50% { opacity: 0.5; transform: translateY(0) scale(1); }
+}
+
+/* myPet highlights 칩 생동감 */
+:global(#promo-mypet) .highlight {
+  transition:
+    transform 220ms var(--ais-ease-spring, ease),
+    box-shadow 220ms var(--ais-ease-expo, ease),
+    border-color 220ms ease;
+}
+:global(#promo-mypet) .highlight:hover {
+  transform: translateY(-4px);
+  border-color: rgba(193, 154, 91, 0.5);
+  box-shadow: 0 12px 26px rgba(193, 154, 91, 0.25);
+}
+:global(#promo-mypet) .highlight:hover .highlightIcon {
+  transform: scale(1.18) rotate(-6deg);
+}
+:global(#promo-mypet) .highlightIcon {
+  transition: transform 220ms var(--ais-ease-spring, ease);
+}
+
+/* ── 내새끼: 배경 광원(골드+핑크, 다크 K-pop 무대) ── */
+:global(#promo-mybaby) .decor::before,
+:global(#promo-mybaby) .decor::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(34px);
+  will-change: transform, opacity;
+  animation: promo-baby-glow 15s var(--ais-ease-expo, ease-in-out) infinite alternate;
+}
+:global(#promo-mybaby) .decor::before {
+  top: -4%;
+  left: 10%;
+  width: 48%;
+  height: 54%;
+  background: radial-gradient(circle, rgba(245, 196, 81, 0.26) 0%, transparent 64%);
+}
+:global(#promo-mybaby) .decor::after {
+  bottom: -4%;
+  right: 6%;
+  width: 46%;
+  height: 52%;
+  background: radial-gradient(circle, rgba(255, 143, 177, 0.22) 0%, transparent 64%);
+  animation-direction: alternate-reverse;
+}
+@keyframes promo-baby-glow {
+  0% { transform: translate3d(-2%, 2%, 0) scale(1); opacity: 0.65; }
+  100% { transform: translate3d(3%, -2%, 0) scale(1.12); opacity: 0.95; }
+}
+
+/* 내새끼 highlights 칩 생동감(다크 — 골드 글로우) */
+:global(#promo-mybaby) .highlight {
+  transition:
+    transform 220ms var(--ais-ease-spring, ease),
+    box-shadow 220ms var(--ais-ease-expo, ease),
+    border-color 220ms ease;
+}
+:global(#promo-mybaby) .highlight:hover {
+  transform: translateY(-4px);
+  border-color: rgba(245, 196, 81, 0.55);
+  box-shadow: 0 12px 28px rgba(245, 196, 81, 0.28);
+}
+:global(#promo-mybaby) .highlight:hover .highlightIcon {
+  transform: scale(1.18) rotate(-6deg);
+}
+:global(#promo-mybaby) .highlightIcon {
+  transition: transform 220ms var(--ais-ease-spring, ease);
+}
+
+/* 내새끼 스타 칩 그리드 — 자체 구조 불변, hover 리프트+브랜드 글로우만(안전 인터랙션). */
+:global(#promo-mybaby) .starChip {
+  transition:
+    transform 240ms var(--ais-ease-spring, ease),
+    box-shadow 240ms var(--ais-ease-expo, ease);
+}
+:global(#promo-mybaby) .starChip:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(245, 196, 81, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(#promo-mypet) .decor::before,
+  :global(#promo-mypet) .decor::after,
+  :global(#promo-mypet) .pawStep,
+  :global(#promo-mybaby) .decor::before,
+  :global(#promo-mybaby) .decor::after {
+    animation: none;
+  }
+  :global(#promo-mypet) .pawStep {
+    opacity: 0.4;
+  }
+  :global(#promo-mypet) .highlight,
+  :global(#promo-mybaby) .highlight,
+  :global(#promo-mybaby) .starChip {
+    transition: none;
+  }
+}
