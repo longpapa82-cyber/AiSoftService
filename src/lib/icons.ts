@@ -32,6 +32,10 @@ const ICON_MAP: Record<string, string> = {
   timer: '⏱️',
   self_improvement: '🧘',
   ecg_heart: '💚',
+  // 바이브랩(작품 공유)
+  rocket_launch: '🚀',
+  devices: '💻',
+  trending_up: '📈',
 };
 
 export function iconFor(name: string): string {

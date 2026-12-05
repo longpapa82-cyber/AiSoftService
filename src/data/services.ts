@@ -1607,8 +1607,8 @@ export const SERVICES: AppService[] = [
       radius: 18,
       motif: 'ranking',
       highlights: [
-        { value: '등록·투표·댓글', label: '핵심 기능 무료', icon: 'rocket_launch' },
-        { value: '웹 · 앱', label: '작품 피드', icon: 'devices' },
+        { value: '무료', label: '등록·투표·댓글', icon: 'rocket_launch' },
+        { value: '웹·앱', label: '작품 피드', icon: 'devices' },
         { value: '실시간', label: '작품 랭킹', icon: 'trending_up' },
       ],
       // 홍보웹 Showcase.tsx(= 앱 data.ts POSTS 미러)의 상위 3개 작품 — 투표수 내림차순.
