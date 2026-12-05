@@ -758,15 +758,16 @@ export function PromoSection({ service, flip = false }: PromoSectionProps) {
               </ol>
             ) : promo.stars ? (
               /* 스타 라인업 그리드 (내새끼: 원형 컬러 아바타 칩) */
-              <ul className={styles.stars}>
+              <ul className={`${styles.stars} reveal-stagger`}>
                 {promo.stars.map((star) => (
                   <li key={star.name} className={styles.starChip}>
                     <span
                       className={styles.starAvatar}
-                      style={{ background: star.color }}
+                      style={{ '--star-color': star.color, background: star.color } as CSSProperties}
                       aria-hidden="true"
                     >
                       {star.name.slice(0, 1)}
+                      <span className={styles.starPulse} aria-hidden="true" />
                     </span>
                     <span className={styles.starText}>
                       <strong className={styles.starName}>{star.name}</strong>
