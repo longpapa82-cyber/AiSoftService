@@ -1543,17 +1543,18 @@ export const SERVICES: AppService[] = [
     tagline: '바이브코딩 작품을 공유하고 발견하다',
     description:
       'AI와 함께 밤새 만든 바이브코딩 작품, 서랍에 넣어두지 마세요. 바이브랩에 올리면 메이커들이 발견하고, 업보트하고, 오늘의 랭킹에 올려줍니다. 웹·앱 작품을 썸네일 피드로 둘러보고 제작자와 소통하는 커뮤니티입니다.',
-    // 앱은 출시 전(v0.1.0, 스토어 미제출)이라 coming_soon — 스토어 배지는 "준비 중".
-    // 홍보 웹(Vite, GitHub Pages)은 라이브이므로 유일한 활성 CTA로 연결한다(숨통 패턴).
-    // ⚠️ 번들ID는 소스마다 불일치(app.json=ai.vibelab.app / 출시플랜=com.hoonjaepark.vibelab) →
-    //    coming_soon이라 스토어 링크 자체가 불필요. 실제 출시 시 iTunes lookup으로 실측 후 주입.
-    status: 'coming_soon',
+    // iOS 출시 완료(App Store id6841915325, 번들 com.hoonjaepark.vibelab — iTunes lookup 실측 검증,
+    //   판매자 HOONJAE PARK·v1.0·2026-12-11 출시) → live. 후보였던 app.json의 ai.vibelab.app은 오답.
+    // 주 CTA=웹사이트로 전 서비스 통일(#85) 유지 — web이 primary, ios는 보조 CTA로 자동 렌더.
+    // Android는 출시 준비 중 → Google Play "준비 중" 배지(androidPending).
+    status: 'live',
     moodLabel: 'Indigo Product Hunt',
     emoji: '⚡',
     iconUrl: vibelabIcon,
     links: {
       // 홍보웹 canonical(curl 200 + <title>바이브랩… 실측 검증). vibelab.app 후보는 콘텐츠 미노출로 제외.
       web: 'https://longpapa82-cyber.github.io/vibelab-web/',
+      ios: 'https://apps.apple.com/kr/app/id6841915325',
       androidPending: true,
     },
     theme: {
