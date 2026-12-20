@@ -1552,8 +1552,8 @@ export const SERVICES: AppService[] = [
     emoji: '⚡',
     iconUrl: vibelabIcon,
     links: {
-      // 홍보웹 canonical(curl 200 + <title>바이브랩… 실측 검증). vibelab.app 후보는 콘텐츠 미노출로 제외.
-      web: 'https://longpapa82-cyber.github.io/vibelab-web/',
+      // 홍보웹 전용 도메인(vibelab.link). 기존 longpapa82-cyber.github.io/vibelab-web/ → 커스텀 도메인으로 전환.
+      web: 'https://vibelab.link/',
       ios: 'https://apps.apple.com/kr/app/id6841915325',
       androidPending: true,
     },
