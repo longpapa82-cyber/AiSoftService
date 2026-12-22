@@ -1540,9 +1540,9 @@ export const SERVICES: AppService[] = [
   {
     id: 'vibelab',
     name: '바이브랩',
-    tagline: '바이브코딩 작품을 공유하고 발견하다',
+    tagline: '코드 한 줄 몰라도, 누구나 만들고 공유하는 곳',
     description:
-      'AI와 함께 밤새 만든 바이브코딩 작품, 서랍에 넣어두지 마세요. 바이브랩에 올리면 메이커들이 발견하고, 업보트하고, 오늘의 랭킹에 올려줍니다. 웹·앱 작품을 썸네일 피드로 둘러보고 제작자와 소통하는 커뮤니티입니다.',
+      '코드 한 줄 몰라도 괜찮아요. AI로 아이디어를 앱·웹으로 만들고, 서랍에 넣어두지 말고 바이브랩에 올려보세요. 메이커들이 발견하고, 좋아요·댓글로 응원하고, 실시간 랭킹에 올려줍니다. 쌓인 작품이 곧 당신의 포트폴리오가 되는 커뮤니티입니다.',
     // iOS 출시 완료(App Store id6841915325, 번들 com.hoonjaepark.vibelab — iTunes lookup 실측 검증,
     //   판매자 HOONJAE PARK·v1.0·2026-12-11 출시) → live. 후보였던 app.json의 ai.vibelab.app은 오답.
     // 주 CTA=웹사이트로 전 서비스 통일(#85) 유지 — web이 primary, ios는 보조 CTA로 자동 렌더.
@@ -1570,26 +1570,26 @@ export const SERVICES: AppService[] = [
     features: [
       {
         icon: 'rocket_launch',
-        title: '작품 등록',
-        desc: '링크 하나로 바이브코딩 작품을 올리고 메이커 정체성을 보여주세요.',
+        title: '서랍 속 작품에게 관객을',
+        desc: '스크린샷 한 장과 링크만 있으면 끝. 코딩 지식 없이도 작품을 올리고 세상에 보여주세요.',
+      },
+      {
+        icon: 'favorite',
+        title: '첫 좋아요 · 댓글',
+        desc: '메이커들의 좋아요와 댓글로 내 작품의 첫 반응과 피드백을 받아보세요.',
       },
       {
         icon: 'trending_up',
-        title: '업보트 · 랭킹',
-        desc: '메이커들의 투표로 오늘·이번 주의 작품 랭킹이 실시간으로 채워져요.',
-      },
-      {
-        icon: 'forum',
-        title: '메이커 커뮤니티',
-        desc: '댓글로 스택·레퍼런스를 나누며 함께 커뮤니티를 키워가요.',
+        title: '실시간 랭킹 · 포트폴리오',
+        desc: '업보트로 오늘·이번 주 랭킹에 오르고, 쌓인 작품이 곧 당신의 포트폴리오가 돼요.',
       },
     ],
     promo: {
-      kicker: 'Vibe Coding Community',
-      headline: '밤새 만든 그 작품,\n오늘의 ',
-      headlineAccent: '랭킹에',
+      kicker: 'No-Code · 누구나 만드는 AI 작품',
+      headline: 'AI로 만든 작품을,\n',
+      headlineAccent: '세상에 보여주세요',
       subcopy:
-        '바이브코딩으로 만든 작품을 올리면 메이커들이 발견하고, 업보트하고, 랭킹에 올려줍니다. 웹·앱 작품을 썸네일 피드로 둘러보고 제작자와 소통하세요.',
+        '코드 한 줄 몰라도 괜찮아요. AI로 아이디어를 앱·웹으로 만들고, 바이브랩에 올려 공유하고 응원받으세요. 좋아요·댓글·실시간 랭킹으로 내 작품이 발견됩니다.',
       // 홍보웹 tokens.css(= 앱 theme.tsx light 이식): 화이트 베이스 라이트 에디토리얼 × 글래스.
       // dark 미설정 — 홍보웹이 라이트 고정(OS 다크여도 화이트 유지).
       palette: {
@@ -1608,75 +1608,71 @@ export const SERVICES: AppService[] = [
       radius: 18,
       motif: 'ranking',
       highlights: [
-        { value: '무료', label: '등록·투표·댓글', icon: 'rocket_launch' },
-        { value: '웹·앱', label: '작품 피드', icon: 'devices' },
+        { value: '노코드', label: '코딩 0줄', icon: 'rocket_launch' },
+        { value: '무료', label: '등록·좋아요·댓글', icon: 'favorite' },
         { value: '실시간', label: '작품 랭킹', icon: 'trending_up' },
       ],
-      // 홍보웹 Showcase.tsx(= 앱 data.ts POSTS 미러)의 상위 3개 작품 — 투표수 내림차순.
-      // 작품·메이커·수치는 예시이며 실제 이용자·실적이 아니다(disclaimer).
+      // 재설계된 홍보웹(vibelab.link) 피드 미러 — 가상 작품 대신 실제 AI Soft 서비스를 노출.
+      // 작품(서비스)은 실제이나 순위·수치는 서비스 소개를 위한 예시다(disclaimer).
+      // cover = 각 형제 서비스의 아이콘(상단에서 이미 import). 정사각 아이콘이라 컴포넌트에서 contain 처리.
       rankingFeed: {
         title: "This Week's Vibes",
         rankColors: { gold: '#c8921c', silver: '#8a93a3', bronze: '#a66a3a' },
         works: [
           {
             rank: 1,
-            name: 'PixelForge',
-            tagline: '텍스트로 픽셀 아트를 생성하는 캔버스',
-            maker: 'dev_bear',
+            name: '숏킷',
+            tagline: '긴 유튜브 영상을 30초 핵심으로 요약',
+            maker: 'aisoft',
             votes: 412,
-            type: 'web',
-            tags: ['게임', 'Canvas'],
-            cover:
-              'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&q=80&auto=format&fit=crop',
+            type: 'app',
+            tags: ['AI', '영상요약'],
+            cover: shortkitIcon,
           },
           {
             rank: 2,
-            name: 'Flowboard',
-            tagline: '칸반 + AI 자동 분류 태스크 보드',
-            maker: 'yuna.codes',
+            name: '도란도란',
+            tagline: '언제든 마음을 터놓는 AI 친구 상담',
+            maker: 'aisoft',
             votes: 341,
-            type: 'web',
-            tags: ['AI', 'Next'],
-            cover:
-              'https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=400&q=80&auto=format&fit=crop',
+            type: 'app',
+            tags: ['AI', '상담'],
+            cover: doranIcon,
           },
           {
             rank: 3,
-            name: 'Prism UI',
-            tagline: '복붙하는 그라데이션 컴포넌트 킷',
-            maker: 'leo.design',
+            name: 'FitSnap',
+            tagline: '사진 한 장으로 옷을 입어보는 AI 가상 피팅',
+            maker: 'aisoft',
             votes: 298,
-            type: 'web',
-            tags: ['디자인', 'CSS'],
-            cover:
-              'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&q=80&auto=format&fit=crop',
+            type: 'app',
+            tags: ['AI', '패션'],
+            cover: fitsnapIcon,
           },
           {
             rank: 4,
-            name: 'Lumina',
-            tagline: 'AI 레시피 추천 — 냉장고 재료로 요리 완성',
-            maker: 'jiwon.dev',
+            name: 'Voice Buddy',
+            tagline: '대화를 실시간으로 통역하는 AI 음성 비서',
+            maker: 'aisoft',
             votes: 284,
-            type: 'web',
-            tags: ['AI', 'React'],
-            cover:
-              'https://images.unsplash.com/photo-1495195134817-aeb325a55b65?w=400&q=80&auto=format&fit=crop',
+            type: 'app',
+            tags: ['AI', '통역'],
+            cover: voicebuddyIcon,
           },
           {
             rank: 5,
-            name: 'Breathe',
-            tagline: '호흡 애니메이션 명상 타이머',
-            maker: 'minho',
+            name: '로픽',
+            tagline: '복잡한 계약서를 AI가 분석하고 쉽게 설명',
+            maker: 'aisoft',
             votes: 224,
             type: 'app',
-            tags: ['웰니스'],
-            cover:
-              'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=400&q=80&auto=format&fit=crop',
+            tags: ['AI', '법률'],
+            cover: lawpicIcon,
           },
         ],
       },
       disclaimer:
-        '미리 보는 피드입니다 — 표시된 작품·메이커·수치는 서비스 소개를 위한 예시이며 실제 이용자·실적이 아닙니다. 출시 후 이 자리는 실제 메이커의 작품으로 채워집니다.',
+        '미리 보는 피드입니다 — 작품은 실제 AI Soft 서비스이지만, 표시된 순위·수치는 서비스 소개를 위한 예시입니다. 출시 후 이 자리는 실제 메이커의 작품으로 채워집니다.',
     },
     order: 13,
   },

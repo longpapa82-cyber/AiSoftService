@@ -538,22 +538,31 @@ export function PromoSection({ service, flip = false }: PromoSectionProps) {
               className={styles.badges}
             />
 
-            {/* 바이브랩 전용: 좌하단 코드 터미널 위젯 — 바이브코딩 정체성 + 빈 공간 채움. */}
+            {/* 바이브랩 전용: 좌하단 노코드 3-스텝 플로우 — "코드 없이 이렇게 간단" 메시지 + 빈 공간 채움.
+                개발 터미널(npm create)은 노코드 포지셔닝과 상충 → 비개발 톤 스텝 카드로 교체. */}
             {promo.rankingFeed && (
-              <div className={styles.vibeTerminal} aria-hidden="true">
-                <span className={styles.vibeTermBar}>
-                  <span className={styles.vibeTermDot} />
-                  <span className={styles.vibeTermDot} />
-                  <span className={styles.vibeTermDot} />
-                  <span className={styles.vibeTermTitle}>vibe — zsh</span>
-                </span>
-                <span className={styles.vibeTermBody}>
-                  <span className={styles.vibeTermLine}>
-                    <span className={styles.vibeTermPrompt}>$</span>
-                    <span className={styles.vibeTermCmd}>npm create vibe@latest</span>
-                  </span>
-                  <span className={styles.vibeTermOut}>✓ 작품 준비 완료 — 랭킹에 올릴 시간</span>
-                </span>
+              <div className={styles.vibeSteps} aria-hidden="true">
+                <span className={styles.vibeStepsLabel}>코드 없이, 3단계면 끝</span>
+                <ol className={styles.vibeStepsList}>
+                  <li className={styles.vibeStep}>
+                    <span className={styles.vibeStepNum}>1</span>
+                    <span className={styles.vibeStepText}>스크린샷·링크 올리기</span>
+                  </li>
+                  <li className={styles.vibeStepArrow} aria-hidden="true">
+                    ↓
+                  </li>
+                  <li className={styles.vibeStep}>
+                    <span className={styles.vibeStepNum}>2</span>
+                    <span className={styles.vibeStepText}>좋아요·댓글로 반응 받기</span>
+                  </li>
+                  <li className={styles.vibeStepArrow} aria-hidden="true">
+                    ↓
+                  </li>
+                  <li className={styles.vibeStep}>
+                    <span className={styles.vibeStepNum}>3</span>
+                    <span className={styles.vibeStepText}>랭킹 · 포트폴리오 쌓기</span>
+                  </li>
+                </ol>
               </div>
             )}
 

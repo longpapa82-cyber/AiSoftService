@@ -3606,20 +3606,27 @@
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
+  /* 커버 = 실제 서비스 정사각 아이콘 → 16:9 브랜드 틴트 무대 위에 contain으로 올림(앱스토어 히어로 타일 느낌). */
+  background:
+    radial-gradient(120% 140% at 50% 0%, rgba(99, 102, 241, 0.16) 0%, transparent 60%),
+    linear-gradient(135deg, #eef0fe 0%, #f6f7fb 55%, #eafaf3 100%);
 }
 .rankFeatImg {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  /* 정사각 아이콘을 잘리지 않게 전체 표시 — cover(크롭) 금지. */
+  object-fit: contain;
+  padding: 1.1rem;
+  box-sizing: border-box;
   display: block;
-  /* Ken Burns — 커버가 아주 느리게 줌인/팬하며 상시 움직임(정적 이미지에 영화적 생동감). */
-  transform-origin: 60% 40%;
+  /* Ken Burns — 아이콘이 아주 느리게 줌인/팬하며 상시 움직임(정적 이미지에 생동감). */
+  transform-origin: 50% 45%;
   animation: promo-rank-kenburns 18s ease-in-out infinite alternate;
   will-change: transform;
 }
 @keyframes promo-rank-kenburns {
-  0% { transform: scale(1.04) translate(0, 0); }
-  100% { transform: scale(1.14) translate(-2%, -2%); }
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.06) translate(-1%, -1%); }
 }
 /* hover 줌은 커버 래퍼에 — Ken Burns(img)와 레이어 분리해 공존(곱연산). */
 .rankFeatCover {
@@ -4090,90 +4097,73 @@
    ════════════════════════════════════════════════════════════════ */
 
 /* ── 좌하단 코드 터미널 위젯 ── */
-.vibeTerminal {
+/* 노코드 3-스텝 플로우 카드 — 개발 터미널 대체. 라이트 글래스 + 인디고/민트 악센트(노코드 톤). */
+.vibeSteps {
   margin-top: 1.25rem;
   max-width: 340px;
-  border-radius: 12px;
-  overflow: hidden;
-  background: #15171d;
-  border: 1px solid rgba(99, 102, 241, 0.3);
+  padding: 0.85rem 0.95rem 0.95rem;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #ffffff 0%, #f4f5ff 100%);
+  border: 1px solid rgba(99, 102, 241, 0.2);
   box-shadow:
-    0 12px 30px rgba(99, 102, 241, 0.2),
-    0 2px 8px rgba(18, 20, 25, 0.1);
-  font-family: var(--ais-font-mono, ui-monospace, monospace);
+    0 12px 30px rgba(99, 102, 241, 0.12),
+    0 2px 8px rgba(18, 20, 25, 0.06);
 }
-.vibeTermBar {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.45rem 0.7rem;
-  background: #1c1f26;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-.vibeTermDot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #3a3f4b;
-}
-.vibeTermDot:nth-child(1) { background: #ff5f57; }
-.vibeTermDot:nth-child(2) { background: #febc2e; }
-.vibeTermDot:nth-child(3) { background: #28c840; }
-.vibeTermTitle {
-  margin-left: auto;
-  font-size: 0.62rem;
-  color: #6b7280;
-}
-.vibeTermBody {
+.vibeStepsLabel {
   display: block;
-  padding: 0.7rem 0.8rem 0.8rem;
-  font-size: 0.74rem;
-  line-height: 1.7;
+  margin-bottom: 0.55rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6366f1;
 }
-.vibeTermLine {
+.vibeStepsList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.vibeStep {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  white-space: nowrap;
+  gap: 0.55rem;
+  font-size: 0.82rem;
+  color: #121419;
 }
-.vibeTermPrompt {
-  color: #34d399;
+.vibeStepNum {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: #ffffff;
+  font-size: 0.7rem;
   font-weight: 700;
 }
-/* 커맨드 타이핑 — steps()로 한 글자씩 + 커서 깜빡(진입 후 1회, 그 뒤 커서만). */
-.vibeTermCmd {
-  display: inline-block;
-  overflow: hidden;
-  white-space: nowrap;
-  color: #e0e3e5;
-  border-right: 2px solid #6366f1;
-  width: 0;
+.vibeStepText {
+  font-weight: 600;
 }
-.inner:global(.is-visible) .vibeTermCmd {
-  animation:
-    promo-vibe-type 1.6s steps(22, end) 400ms forwards,
-    promo-vibe-caret 0.8s step-end infinite;
+.vibeStepArrow {
+  padding-left: 0.4rem;
+  font-size: 0.78rem;
+  line-height: 1;
+  color: #34d399;
 }
-@keyframes promo-vibe-type {
-  from { width: 0; }
-  to { width: 13.5ch; }
+/* 스텝이 순차로 떠오름(진입 1회, reduce-motion 정지). */
+.inner:global(.is-visible) .vibeStep {
+  animation: promo-vibe-step 420ms var(--ais-ease-expo, ease-out) both;
 }
-@keyframes promo-vibe-caret {
-  0%, 100% { border-color: #6366f1; }
-  50% { border-color: transparent; }
-}
-.vibeTermOut {
-  display: block;
-  margin-top: 0.2rem;
-  color: #8a91a0;
-  opacity: 0;
-}
-.inner:global(.is-visible) .vibeTermOut {
-  animation: promo-vibe-out 400ms ease 2100ms forwards;
-}
-@keyframes promo-vibe-out {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
+.inner:global(.is-visible) .vibeStep:nth-child(1) { animation-delay: 300ms; }
+.inner:global(.is-visible) .vibeStep:nth-child(3) { animation-delay: 440ms; }
+.inner:global(.is-visible) .vibeStep:nth-child(5) { animation-delay: 580ms; }
+@keyframes promo-vibe-step {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
 /* ── highlights 칩 생동감(바이브랩 스코프) ── */
@@ -4216,7 +4206,7 @@
   opacity: 1;
 }
 
-/* ── 헤드라인 accent 강화(바이브랩 스코프) — "랭킹에"에 그라데이션 + 밑줄 광택 ── */
+/* ── 헤드라인 accent 강화(바이브랩 스코프) — "세상에 보여주세요"에 그라데이션 클립 ── */
 :global(#promo-vibelab) .accent {
   background: linear-gradient(120deg, #6366f1 0%, #8b5cf6 50%, #34d399 100%);
   -webkit-background-clip: text;
@@ -4226,14 +4216,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :global(#promo-vibelab) .vibeTermCmd {
-    animation: none;
-    width: 13.5ch;
-    border-right-color: transparent;
-  }
-  :global(#promo-vibelab) .vibeTermOut {
+  :global(#promo-vibelab) .vibeStep {
     animation: none;
     opacity: 1;
+    transform: none;
   }
   :global(#promo-vibelab) .highlight {
     transition: none;
