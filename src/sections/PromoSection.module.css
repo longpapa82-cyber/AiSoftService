@@ -3514,7 +3514,73 @@
    ════════════════════════════════════════════════════════════════ */
 
 /* ── 앱 FeedScreen 재현: 흰 폰 화면 느낌의 피드 카드(라이트 글래스 베젤) ── */
+/* 랭킹 피드 무대 — 배경 스크롤 레이어(rankBg) + 전경 피드(rankFeed)를 겹쳐 담는다. */
+.rankStage {
+  position: relative;
+  width: min(100%, 460px);
+  margin-inline: auto;
+  /* 배경 열이 카드 좌우로 살짝 비쳐 보이도록 여백 확보. */
+  padding-inline: 28px;
+}
+/* 배경: 작품 썸네일이 세로로 흐르는 3열. 피드 카드 뒤(z-index 0), 양옆 블리드. */
+.rankBg {
+  position: absolute;
+  inset: -4% -2%;
+  z-index: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  overflow: hidden;
+  border-radius: 28px;
+  pointer-events: none;
+  /* 장식 레이어 — 은은하게(전경 피드 가독성 우선). 가장자리 페이드로 "흘러나옴" 연출. */
+  opacity: 0.4;
+  filter: blur(0.5px);
+  -webkit-mask-image: radial-gradient(130% 100% at 50% 50%, #000 42%, transparent 78%);
+  mask-image: radial-gradient(130% 100% at 50% 50%, #000 42%, transparent 78%);
+}
+.rankBgCol {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  /* 위로 흐름(원본→-50%까지 = 복제본이 이어받아 seamless). */
+  animation: promo-rankbg-up 26s linear infinite;
+  will-change: transform;
+}
+.rankBgCol.rankBgColDown {
+  /* 인접 열은 반대 방향 + 다른 속도(살아있는 벽). */
+  animation: promo-rankbg-down 32s linear infinite;
+}
+.rankBgTile {
+  display: block;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #eef0fe 0%, #eafaf3 100%);
+  border: 1px solid rgba(99, 102, 241, 0.1);
+  flex: none;
+}
+.rankBgTile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 10px;
+  box-sizing: border-box;
+  display: block;
+}
+@keyframes promo-rankbg-up {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+@keyframes promo-rankbg-down {
+  from { transform: translateY(-50%); }
+  to { transform: translateY(0); }
+}
+
 .rankFeed {
+  position: relative;
+  z-index: 1;
   width: min(100%, 400px);
   margin-inline: auto;
   padding: 0.85rem 0.85rem 1rem;
@@ -4223,6 +4289,11 @@
   }
   :global(#promo-vibelab) .highlight {
     transition: none;
+  }
+  /* 배경 작품 스크롤 정지(정적 모자이크로 유지). */
+  :global(#promo-vibelab) .rankBgCol,
+  :global(#promo-vibelab) .rankBgCol.rankBgColDown {
+    animation: none;
   }
 }
 

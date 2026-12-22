@@ -1458,8 +1458,36 @@ function RankingFeedVisual({
     rank === 1 ? colors.gold : rank === 2 ? colors.silver : rank === 3 ? colors.bronze : '#aeb6c4';
   const featured = data.works.find((w) => w.rank === 1);
   const rest = data.works.filter((w) => w.rank !== 1);
+  // 배경 스크롤 레이어용 커버 모음(피드 작품 썸네일 재사용). 열마다 순서를 어긋나게 돌려
+  // 같은 이미지가 가로로 나란히 서지 않게 한다. 각 열은 세트를 2벌 복제해 무한 루프.
+  const covers = data.works.map((w) => w.cover);
+  const bgColumns = covers.length
+    ? [0, 1, 2].map((col) => {
+        const rotated = covers.map((_, i) => covers[(i + col) % covers.length]);
+        return [...rotated, ...rotated]; // 2벌 복제 = seamless -50% 루프
+      })
+    : [];
   return (
-    <div className={styles.rankFeed}>
+    <div className={styles.rankStage}>
+      {/* 배경: 작품 썸네일이 세로로 흐르는 3열(인접 열 반대 방향·다른 속도). 피드 뒤 장식 레이어.
+          reduce-motion이면 정지. aria-hidden(순수 장식). */}
+      {bgColumns.length > 0 && (
+        <div className={styles.rankBg} aria-hidden="true">
+          {bgColumns.map((colItems, col) => (
+            <div
+              key={col}
+              className={`${styles.rankBgCol} ${col % 2 === 1 ? styles.rankBgColDown : ''}`}
+            >
+              {colItems.map((cover, i) => (
+                <span key={i} className={styles.rankBgTile}>
+                  <img src={cover} alt="" loading="lazy" decoding="async" />
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      )}
+      <div className={styles.rankFeed}>
       {/* 앱 상단바 미러: 🔴 LIVE 지표 + 필터 세그먼트(All · Web · App) */}
       <div className={styles.rankFeedHead}>
         <span className={styles.rankFeedFlame} aria-hidden="true">
@@ -1494,6 +1522,7 @@ function RankingFeedVisual({
           />
         ))}
       </ul>
+      </div>
     </div>
   );
 }
