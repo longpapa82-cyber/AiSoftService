@@ -1543,10 +1543,12 @@ export const SERVICES: AppService[] = [
     tagline: '코드 한 줄 몰라도, 누구나 만들고 공유하는 곳',
     description:
       '코드 한 줄 몰라도 괜찮아요. AI로 아이디어를 앱·웹으로 만들고, 서랍에 넣어두지 말고 바이브랩에 올려보세요. 메이커들이 발견하고, 좋아요·댓글로 응원하고, 실시간 랭킹에 올려줍니다. 쌓인 작품이 곧 당신의 포트폴리오가 되는 커뮤니티입니다.',
-    // iOS 출시 완료(App Store id6841915325, 번들 com.hoonjaepark.vibelab — iTunes lookup 실측 검증,
-    //   판매자 HOONJAE PARK·v1.0·2026-12-11 출시) → live. 후보였던 app.json의 ai.vibelab.app은 오답.
-    // 주 CTA=웹사이트로 전 서비스 통일(#85) 유지 — web이 primary, ios는 보조 CTA로 자동 렌더.
-    // Android는 출시 준비 중 → Google Play "준비 중" 배지(androidPending).
+    // iOS·Android 모두 출시 완료.
+    // iOS = App Store id6841915325(번들 com.hoonjaepark.vibelab — iTunes lookup 실측 검증,
+    //   판매자 HOONJAE PARK·v1.0·2026-12-11 출시).
+    // Android = com.hoonjaepark.vibelab(Play 프로덕션 공개, 2026-12-30 curl 200 + og:title "바이브랩" 대조 검증).
+    //   ⚠️ app.json(vibeLab/app/app.json:16)의 ai.vibelab.app은 iOS·Android 공통 오답(Play 404) — 실 스토어 패키지가 SoT.
+    // 주 CTA=웹사이트로 전 서비스 통일(#85) 유지 — web이 primary, ios/android는 보조 CTA로 자동 렌더.
     status: 'live',
     moodLabel: 'Indigo Product Hunt',
     emoji: '⚡',
@@ -1555,7 +1557,7 @@ export const SERVICES: AppService[] = [
       // 홍보웹 전용 도메인(vibelab.link). 기존 longpapa82-cyber.github.io/vibelab-web/ → 커스텀 도메인으로 전환.
       web: 'https://vibelab.link/',
       ios: 'https://apps.apple.com/kr/app/id6841915325',
-      androidPending: true,
+      android: 'https://play.google.com/store/apps/details?id=com.hoonjaepark.vibelab',
     },
     theme: {
       surface: '#ffffff',
